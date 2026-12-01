@@ -168,14 +168,14 @@ h1 span { color: var(--accent); }
 }
 .hero-offer span { color: var(--accent); }
 .hero-photo {
-  width: 220px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 30%;
+  width: 220px; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%;
   border-radius: 10px; border: 1px solid var(--border2); box-shadow: 0 24px 80px rgba(0,0,0,.35);
 }
 .trust { margin-top: 22px; font-size: 11px; color: var(--muted); line-height: 1.8; }
 .trust b { color: var(--muted2); font-weight: 500; }
 @media (max-width: 600px) {
   .hero-grid { grid-template-columns: 1fr; gap: 22px; }
-  .hero-photo { width: 120px; height: auto; order: -1; border-radius: 50%; aspect-ratio: 1; object-position: 50% 25%; }
+  .hero-photo { width: 120px; height: auto; order: -1; border-radius: 50%; aspect-ratio: 1; object-position: 50% 42%; }
 }
 
 /* METRICS */

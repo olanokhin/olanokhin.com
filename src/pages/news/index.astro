@@ -44,7 +44,7 @@ const posts = (await getCollection("news", ({ data }) => data.status === "publis
   .post:hover { border-color: rgba(var(--accent-rgb), .25); background: rgba(var(--accent-rgb), .03); }
   .cover { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; background: #050607; }
   .date { font-size: 10px; color: var(--accent); margin-bottom: 8px; letter-spacing: .08em; text-transform: uppercase; }
-  .post-title { font-family: 'Syne', sans-serif; font-size: 18px; line-height: 1.2; font-weight: 700; color: #fff; margin-bottom: 10px; }
+  .post-title { font-family: var(--font-heading); font-size: 18px; line-height: 1.2; font-weight: 700; color: #fff; margin-bottom: 10px; }
   .summary { font-size: 11px; color: var(--muted2); line-height: 1.75; }
   .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
   .tag { font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb), .2); color: var(--accent); background: var(--tag-bg); }

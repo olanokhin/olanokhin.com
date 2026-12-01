@@ -1,3 +1,7 @@
+@import "@fontsource/inter/500.css";
+@import "@fontsource/inter/600.css";
+@import "@fontsource/inter/700.css";
+@import "@fontsource/inter/800.css";
 @import "@fontsource/syne/400.css";
 @import "@fontsource/syne/500.css";
 @import "@fontsource/syne/700.css";
@@ -21,6 +25,9 @@
   --muted: #5a6070;
   --muted2: #8892a0;
   --tag-bg: rgba(var(--accent-rgb), .07);
+  --font-display: 'Syne', sans-serif;
+  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'JetBrains Mono', monospace;
   --cta: #ffb03b;
   --cta-rgb: 255,176,59;
   --cta-ink: #1a1203;

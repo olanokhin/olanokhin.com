@@ -21,6 +21,9 @@
   --muted: #5a6070;
   --muted2: #8892a0;
   --tag-bg: rgba(var(--accent-rgb), .07);
+  --cta: #ffb03b;
+  --cta-rgb: 255,176,59;
+  --cta-ink: #1a1203;
 }
 
 html {

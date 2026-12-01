@@ -187,7 +187,7 @@ h1 span { color: var(--accent); }
 }
 .metric { background: var(--surface); padding: 20px 22px; text-align: center; }
 .metric-num {
-  font-family: var(--font-display); font-size: 1.9rem; font-weight: 800;
+  font-family: var(--font-heading); font-size: 2rem; font-weight: 700; letter-spacing: -.03em;
   color: var(--accent); line-height: 1;
 }
 .metric-label { font-size: 10px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
@@ -206,7 +206,7 @@ h1 span { color: var(--accent); }
 .tl-year-group { margin-bottom: 36px; }
 
 .tl-year {
-  font-family: var(--font-display); font-size: 11px; font-weight: 700;
+  font-family: var(--font-heading); font-size: 11px; font-weight: 700;
   color: var(--accent); letter-spacing: .1em;
   margin-bottom: 14px;
   display: flex; align-items: center; gap: 10px;
@@ -410,7 +410,7 @@ footer {
   display: flex; flex-direction: column; gap: 10px; transition: border-color .2s, background .2s;
 }
 .svc-card:hover, .case-card:hover { border-color: rgba(var(--accent-rgb), .25); background: rgba(var(--accent-rgb), .03); }
-.svc-num { font-family: var(--font-display); font-weight: 800; font-size: 12px; color: var(--accent); letter-spacing: .1em; }
+.svc-num { font-family: var(--font-heading); font-weight: 800; font-size: 12px; color: var(--accent); letter-spacing: .1em; }
 .svc-title, .case-title { font-family: var(--font-heading); font-weight: 700; font-size: 14px; color: #fff; line-height: 1.35; }
 .svc-desc, .case-row { font-size: 11px; color: var(--muted2); line-height: 1.75; }
 .svc-list { list-style: none; display: grid; gap: 4px; }

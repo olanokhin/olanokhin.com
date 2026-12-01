@@ -1,0 +1,145 @@
+---
+import Base from "../layouts/Base.astro";
+
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  url: "https://olanokhin.com/about",
+  mainEntity: {"@type": "Person", "@id": "https://olanokhin.com/#person", "name": "Alex Anokhin", "alternateName": "Oleksandr Anokhin", "url": "https://olanokhin.com/", "image": "https://olanokhin.com/img/social-media-card.jpg", "jobTitle": "Applied AI Engineer", "email": "mailto:olanokhin@gmail.com", "address": {"@type": "PostalAddress", "addressCountry": "DE"}, "knowsAbout": ["Retrieval-augmented generation (RAG)", "Document AI and OCR", "AI agents", "Model Context Protocol (MCP)", "LLM evaluation", "AI security (OWASP)", "Azure AI"], "sameAs": ["https://www.linkedin.com/in/olanokhin", "https://github.com/olanokhin", "https://huggingface.co/olanokhin"]}
+};
+---
+<Base
+  title="About | Alex Anokhin, Applied AI Engineer"
+  description="About Alex Anokhin: applied AI engineer in Germany with a background in live technical production and business, mentor at Campus Founders and founder of the 42 Heilbronn AI Club."
+  path="/about"
+  active="about"
+  jsonld={jsonld}
+>
+  <header class="hero">
+    <p class="eyebrow">// about</p>
+    <h1 class="page-title">About</h1>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <p class="section-label">// about</p>
+    <div class="about-text">
+      <p>
+        I'm Alex — a <strong>founding-style AI engineer</strong> based in Heilbronn, Germany.
+        I work best where the problem is underspecified: the business owner has pain, the data is messy,
+        system boundaries are unclear, and someone needs to turn it into a production workflow.
+      </p>
+      <p>
+        My operating range is full lifecycle: discovery, solution design, evaluation, implementation,
+        deployment, adoption, and stakeholder ownership. Today I build an agentic RAG platform on Azure for a
+        facilities-management client (NDA) and advise startup teams at Campus Founders on AI architecture and
+        technical feasibility. At Exyte I independently scoped and delivered
+        AI initiatives across procurement, enterprise architecture, knowledge management, and governance.
+        At Wire I was the sole AI engineer on a cross-functional note-taking initiative spanning product,
+        mobile, backend, and security.
+      </p>
+      <p>
+        Before AI, I spent <em>10+ years in live technical production</em>: concerts, broadcasts,
+        corporate events, and protocol-controlled rooms where failures were public and recovery windows
+        were measured in seconds. That is where my production mindset comes from.
+      </p>
+      <p>
+        Outside employment, I build research and open-source systems around vector search, agent security,
+        trust infrastructure, and multi-agent review. I'm a 3x hackathon winner, accelerator winner,
+        AI-startup feasibility judge, and mentor.
+      </p>
+    </div>
+  </section>
+
+  <!-- COMMUNITY -->
+  <section id="writing">
+    <p class="section-label">// startup & community</p>
+    <div class="writing-grid">
+
+      <div class="w-card">
+        <div class="w-header">
+          <div class="w-title">Campus Founders</div>
+          <span class="w-cat">Judge · Mentor</span>
+        </div>
+        <ul class="w-list">
+          <li>AI Start 2024 — participant</li>
+          <li>AI Start 2025 — pitch finalist</li>
+          <li>AI Founders 2025 — founder program</li>
+          <li>AI Start April 2026 — technical feasibility judge</li>
+          <li>Technical expert &amp; mentor — since Oct 2026</li>
+        </ul>
+      </div>
+
+      <div class="w-card">
+        <div class="w-header">
+          <div class="w-title">CyberValley AI Founders</div>
+          <span class="w-cat">Pitch Winner</span>
+        </div>
+        <div class="w-hook">Winner of the 2025 pitch competition in the Stuttgart/Tuebingen accelerator ecosystem: 1st place and EUR 10,000 in AWS credits.</div>
+      </div>
+
+      <div class="w-card">
+        <div class="w-header">
+          <div class="w-title">AppliedAI Meetup Speaker</div>
+          <span class="w-cat">Agents</span>
+        </div>
+        <div class="w-hook">Live demo of an autonomous agent architecture in n8n: autonomous loop, skill bank, Python execution sandbox, and Telegram interface in 7 workflow nodes.</div>
+      </div>
+
+      <div class="w-card">
+        <div class="w-header">
+          <div class="w-title">42 Heilbronn AI Club</div>
+          <span class="w-cat">Founder · Organizer</span>
+        </div>
+        <div class="w-hook">Founded and organized the AI Club with 78 members; led hands-on workshops teaching RAG architecture and LLM systems. Built and deployed a Hybrid RAG FAQ agent on the Notion wiki using hierarchical chunking, hypothetical question generation per chunk, and hybrid vector + keyword retrieval to automate new student onboarding queries.</div>
+      </div>
+
+      <div class="w-card">
+        <div class="w-header">
+          <div class="w-title">Operational Background</div>
+          <span class="w-cat">Production</span>
+        </div>
+        <div class="w-hook">100+ live events per year before AI: concerts, broadcasts, conferences, and high-profile productions where recovery windows were measured in seconds.</div>
+      </div>
+
+      <div class="w-card">
+        <div class="w-header">
+          <div class="w-title">Commercial Instinct</div>
+          <span class="w-cat">Go-to-market</span>
+        </div>
+        <div class="w-hook">Built and toured a commercial cover band; worked in high-ticket real-estate sales; used drone-view marketing and TikTok distribution before it became normal in the local market.</div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <p class="section-label">// stack</p>
+    <div class="pills">
+      <span class="pill">Python</span>
+      <span class="pill">TypeScript / JS</span>
+      <span class="pill">C / C++</span>
+      <span class="pill">Kotlin</span>
+      <span class="pill">RAG · Graph RAG</span>
+      <span class="pill">Hybrid RAG</span>
+      <span class="pill">Autonomous Agents</span>
+      <span class="pill">MCP</span>
+      <span class="pill">RAG Evaluation</span>
+      <span class="pill">LangGraph</span>
+      <span class="pill">LangChain</span>
+      <span class="pill">Langfuse</span>
+      <span class="pill">OWASP AI Security</span>
+      <span class="pill">FAISS · pgvector · HNSW</span>
+      <span class="pill">BM25</span>
+      <span class="pill">OCR · Document AI</span>
+      <span class="pill">Whisper</span>
+      <span class="pill">LiveKit</span>
+      <span class="pill">Gradio · Streamlit</span>
+      <span class="pill">FastAPI</span>
+      <span class="pill">ReactJS · Next.js</span>
+      <span class="pill">Azure AI Foundry</span>
+      <span class="pill">Docker · Linux</span>
+      <span class="pill">GitHub Actions · Azure DevOps</span>
+    </div>
+  </section>
+</Base>

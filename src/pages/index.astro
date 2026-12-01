@@ -1,464 +1,156 @@
 ---
-import "../styles/global.css";
----
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alex Anokhin — Founding AI Engineer</title>
-  <meta name="description" content="Alex Anokhin — Founding AI Engineer for forward-deployed AI, production RAG, agentic systems, and AI security." />
-  <meta name="author" content="Alex Anokhin" />
-  <meta name="theme-color" content="#08090b" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="format-detection" content="telephone=no" />
-  <meta name="apple-mobile-web-app-title" content="Alex Anokhin" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <link rel="canonical" href="https://olanokhin.com/" />
-  <link rel="alternate" type="application/rss+xml" title="Alex Anokhin News RSS" href="https://olanokhin.com/rss.xml" />
+import Base from "../layouts/Base.astro";
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://olanokhin.com/" />
-  <meta property="og:title" content="Alex Anokhin — Founding AI Engineer" />
-  <meta property="og:description" content="Forward-deployed AI · Production RAG · Agentic Systems · AI Security." />
-  <meta property="og:image" content="https://olanokhin.com/img/social-media-card.jpg" />
-  <meta property="og:image:width" content="1536" />
-  <meta property="og:image:height" content="1024" />
+const services = [
+  {
+    title: "RAG & Document AI",
+    desc: "Search, Q&A and data extraction over your documents, or a rescue of a system that answers badly.",
+    points: [
+      "OCR and layout extraction for scans",
+      "Hybrid retrieval with page-level citations",
+      "Evaluation set and measured accuracy"
+    ],
+    meta: "Built in milestones, each with acceptance criteria"
+  },
+  {
+    title: "AI Agents & Integrations",
+    desc: "Agents that work inside your tools and processes, where AI earns its place and plain code is not enough.",
+    points: [
+      "MCP, tool calling, Copilot Studio",
+      "CRM, ERP, SharePoint and API integrations",
+      "Workflow automation with human review"
+    ],
+    meta: "From prototype to production deployment"
+  },
+  {
+    title: "AI Quality & Security Audit",
+    desc: "A fixed-scope review of an existing LLM system, so you know where it fails and what it costs.",
+    points: [
+      "Evaluation set and failure analysis",
+      "OWASP-based security review",
+      "Cost per request and latency check"
+    ],
+    meta: "Fixed price, report with prioritised fixes"
+  },
+  {
+    title: "Discovery & Feasibility",
+    desc: "Before you build: what is worth doing with AI, on your data, and what success looks like.",
+    points: [
+      "Stakeholder interviews and data check",
+      "Feasibility test on real samples",
+      "Requirements, milestones, acceptance criteria"
+    ],
+    meta: "A short engagement with a clear go / no-go"
+  }
+];
 
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://olanokhin.com/" />
-  <meta name="twitter:title" content="Alex Anokhin — Founding AI Engineer" />
-  <meta name="twitter:description" content="Forward-deployed AI · Production RAG · Agentic Systems · AI Security." />
-  <meta name="twitter:image" content="https://olanokhin.com/img/social-media-card.jpg" />
-  <script type="application/ld+json" set:html={JSON.stringify({
+const cases = [
+  {
+    tag: "Facilities management · current client",
+    title: "Document intelligence platform",
+    problem: "Project knowledge scattered across thousands of mixed documents; managers searched by hand.",
+    solution: "OCR and layout extraction, content-based document identification, hybrid retrieval, fact extraction with page citations, deployed on Azure EU.",
+    result: "+30% answer quality vs. the production system, +16% retrieval accuracy"
+  },
+  {
+    tag: "Enterprise · Exyte",
+    title: "Enterprise architecture agent",
+    problem: "Teams requested new software licences without knowing what the company already owned.",
+    solution: "Copilot Studio agent with MCP access to SAP LeanIX, built evaluation-first with a held-out test set and an explicit \"no match\" path.",
+    result: "93% answer quality, 87% context match on held-out questions"
+  },
+  {
+    tag: "Procurement · Exyte",
+    title: "Multilingual data enrichment",
+    problem: "A 1M-row procurement dataset in 20+ languages was too large and costly to send through an LLM.",
+    solution: "Deterministic pre-filtering, cross-session caching and a glossary that managers edit themselves, with human-in-the-loop review.",
+    result: "8× less LLM input (1M → ~115k rows)"
+  },
+  {
+    tag: "Secure messaging · Wire",
+    title: "AI meeting notes",
+    problem: "Teams lost time re-watching calls inside a security-first communication platform.",
+    solution: "One-day proof of concept, then an MVP as the only AI engineer across design, mobile, backend and security teams.",
+    result: "~4× faster meeting review"
+  }
+];
+
+const principles = [
+  ["Agent-written code is legacy by default", "Every decision goes into an Architecture Decision Record linked to its commits, so anyone can see why the system is built the way it is."],
+  ["Evaluation-driven development", "The dataset comes before the code. Accuracy is measured after every change, not judged by a demo."],
+  ["Decisions from experiments", "A hypothesis, a grid of candidate configurations, and the next step built on the measured winner."],
+  ["Cross-provider review", "Two coding agents from different providers critique each other's plans and code. I review every diff."],
+  ["Security and cost by default", "OWASP-based review of every solution and AI spend tracked per run from the first milestone."],
+  ["Data and the problem first", "AI where it earns its place, plain code where it is enough. The method picks the stack."]
+];
+
+const terms = [
+  ["Engagement", "Fixed price per milestone or hourly, quoted after a short call"],
+  ["Location", "Remote from Germany. Clients in the EU, UK and worldwide; on-site in Germany by arrangement"],
+  ["Language", "Calls in English; written communication in English or German"],
+  ["Contract", "B2B contract and invoice from Germany; code and IP transfer to you on payment"],
+  ["Data", "GDPR-compliant work, EU hosting where needed, NDA welcome"],
+  ["Start", "Available for new projects"]
+];
+
+const jsonld = [
+  {
     "@context": "https://schema.org",
     "@type": "Person",
+    "@id": "https://olanokhin.com/#person",
     name: "Alex Anokhin",
+    alternateName: "Oleksandr Anokhin",
     url: "https://olanokhin.com/",
-    jobTitle: "Founding AI Engineer",
+    image: "https://olanokhin.com/img/social-media-card.jpg",
+    jobTitle: "Applied AI Engineer",
+    email: "mailto:olanokhin@gmail.com",
+    address: { "@type": "PostalAddress", addressCountry: "DE" },
     knowsAbout: [
-      "Forward-deployed AI",
-      "Production RAG",
-      "Agentic systems",
-      "AI security"
+      "Retrieval-augmented generation (RAG)",
+      "Document AI and OCR",
+      "AI agents",
+      "Model Context Protocol (MCP)",
+      "LLM evaluation",
+      "AI security (OWASP)",
+      "Azure AI"
     ],
     sameAs: [
+      "https://www.linkedin.com/in/olanokhin",
       "https://github.com/olanokhin",
-      "https://www.linkedin.com/in/olanokhin/"
+      "https://huggingface.co/olanokhin"
     ]
-  })} />
-  <link rel="icon" type="image/x-icon" href="/favicon_io/favicon.ico" />
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon_io/favicon-16x16.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
-  <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png" />
-  <link rel="manifest" href="/favicon_io/site.webmanifest" />
-  <style>
-    *, *::before, *::after { margin: 0; padding: 0; }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'JetBrains Mono', monospace;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: '';
-      position: fixed; inset: 0; z-index: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-      opacity: .025; pointer-events: none;
-    }
-
-    body::after {
-      content: '';
-      position: fixed; inset: 0; z-index: 0;
-      background-image:
-        linear-gradient(var(--border) 1px, transparent 1px),
-        linear-gradient(90deg, var(--border) 1px, transparent 1px);
-      background-size: 60px 60px;
-      pointer-events: none;
-    }
-
-    /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      padding: 0 32px;
-      height: 52px;
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(8,9,11,.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800; font-size: 14px;
-      color: #fff; text-decoration: none; letter-spacing: -.01em;
-    }
-    .nav-logo span { color: var(--accent); }
-
-    .nav-links { display: flex; gap: 28px; list-style: none; }
-    .nav-links a {
-      font-size: 10px; letter-spacing: .1em; text-transform: uppercase;
-      color: var(--muted); text-decoration: none; transition: color .2s;
-    }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-toggle { display: none; }
-    .nav-menu-btn {
-      display: none; width: 34px; height: 34px; border: 1px solid var(--border);
-      border-radius: 6px; align-items: center; justify-content: center; cursor: pointer;
-      background: var(--surface);
-    }
-    .nav-menu-btn span,
-    .nav-menu-btn span::before,
-    .nav-menu-btn span::after {
-      display: block; width: 14px; height: 2px; border-radius: 2px; background: var(--text);
-      content: ''; transition: transform .2s, opacity .2s, background .2s;
-    }
-    .nav-menu-btn span::before { transform: translateY(-5px); }
-    .nav-menu-btn span::after { transform: translateY(3px); }
-
-    /* LAYOUT */
-    .container {
-      position: relative; z-index: 1;
-      max-width: 780px; margin: 0 auto;
-      padding: 116px 24px 100px;
-    }
-
-    section { margin-bottom: 88px; }
-
-    .section-label {
-      font-size: 10px; letter-spacing: .18em; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 32px;
-      display: flex; align-items: center; gap: 10px;
-    }
-    .section-label::after {
-      content: ''; flex: 1; height: 1px; background: var(--border);
-    }
-
-    /* HERO */
-    .hero { margin-bottom: 80px; animation: fadeUp .7s ease both; }
-
-    .eyebrow {
-      font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 16px;
-    }
-
-    h1 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(2.6rem, 7vw, 4.2rem);
-      font-weight: 800; line-height: 1.05;
-      letter-spacing: -.02em; color: #fff;
-    }
-    h1 span { color: var(--accent); }
-
-    .subtitle {
-      margin-top: 20px; font-size: 12px;
-      color: var(--muted2); line-height: 1.9; max-width: 520px;
-    }
-
-    .status {
-      display: inline-flex; align-items: center; gap: 8px;
-      margin-top: 28px; padding: 6px 14px;
-      border: 1px solid var(--border); border-radius: 999px;
-      font-size: 11px; color: var(--muted); background: var(--surface);
-    }
-    .status-dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--accent); box-shadow: 0 0 8px var(--accent);
-      animation: pulse 2s ease infinite;
-    }
-
-    .hero-cover {
-      display: block;
-      width: min(100%, 680px);
-      height: auto;
-      margin-top: 34px;
-      border: 1px solid var(--border2);
-      border-radius: 8px;
-      background: var(--surface);
-      box-shadow: 0 24px 80px rgba(0,0,0,.28);
-    }
-
-    /* BUTTONS */
-    .contact-row {
-      display: flex; flex-wrap: wrap; gap: 10px;
-      margin-top: 30px; animation: fadeUp .7s .1s ease both;
-    }
-
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 9px 18px; border: 1px solid var(--border); border-radius: 6px;
-      font-family: 'JetBrains Mono', monospace; font-size: 11px;
-      color: var(--text); text-decoration: none; background: var(--surface);
-      transition: border-color .2s, color .2s, background .2s, transform .15s;
-      letter-spacing: .03em;
-    }
-    .btn:hover {
-      border-color: var(--accent); color: var(--accent);
-      background: var(--tag-bg); transform: translateY(-2px);
-    }
-    .btn-primary {
-      background: var(--accent2); border-color: var(--accent); color: var(--accent);
-    }
-
-    /* METRICS */
-    .metrics {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      gap: 1px; background: var(--border);
-      border: 1px solid var(--border); border-radius: 8px; overflow: hidden;
-      margin-top: 52px; animation: fadeUp .7s .2s ease both;
-    }
-    .metric { background: var(--surface); padding: 20px 22px; text-align: center; }
-    .metric-num {
-      font-family: 'Syne', sans-serif; font-size: 1.9rem; font-weight: 800;
-      color: var(--accent); line-height: 1;
-    }
-    .metric-label { font-size: 10px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
-
-    /* ABOUT */
-    .about-text {
-      font-size: 13px; line-height: 2; color: var(--muted2);
-      animation: fadeUp .7s .15s ease both;
-    }
-    .about-text p + p { margin-top: 16px; }
-    .about-text strong { color: var(--text); font-weight: 500; }
-    .about-text em { color: var(--accent); font-style: normal; }
-
-    /* TIMELINE */
-    .timeline { animation: fadeUp .7s .2s ease both; }
-    .tl-year-group { margin-bottom: 36px; }
-
-    .tl-year {
-      font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700;
-      color: var(--accent); letter-spacing: .1em;
-      margin-bottom: 14px;
-      display: flex; align-items: center; gap: 10px;
-    }
-    .tl-year::after { content: ''; flex: 1; height: 1px; background: var(--accent2); opacity: .4; }
-
-    .tl-item { display: grid; grid-template-columns: 2px 1fr; gap: 0 20px; margin-bottom: 10px; }
-
-    .tl-line {
-      width: 2px; background: var(--border2); border-radius: 2px; position: relative;
-    }
-    .tl-line::before {
-      content: ''; position: absolute; top: 7px; left: -3px;
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--surface); border: 1.5px solid var(--accent);
-    }
-
-    .tl-card {
-      padding: 16px 20px 18px;
-      border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
-      transition: border-color .2s;
-    }
-    .tl-card:hover { border-color: rgba(var(--accent-rgb), .2); }
-
-    .tl-header {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 12px; margin-bottom: 8px;
-    }
-    .tl-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; color: #fff; }
-    .tl-company { font-size: 11px; color: var(--muted); margin-top: 2px; }
-
-    .tl-tag {
-      flex-shrink: 0; font-size: 10px; padding: 3px 9px;
-      border-radius: 999px; white-space: nowrap; margin-top: 2px;
-      border: 1px solid rgba(var(--accent-rgb), .2); color: var(--accent); background: var(--tag-bg);
-    }
-    .tl-tag.enterprise { border-color: rgba(100,160,255,.2); color: #64a0ff; background: rgba(100,160,255,.05); }
-    .tl-tag.freelance  { border-color: rgba(255,180,50,.2);  color: #ffb432; background: rgba(255,180,50,.05);  }
-    .tl-tag.venture    { border-color: rgba(200,100,255,.2); color: #c864ff; background: rgba(200,100,255,.05); }
-
-    .tl-bullets { list-style: none; margin-top: 10px; }
-    .tl-bullets li {
-      font-size: 11px; color: var(--muted2); line-height: 1.75;
-      padding-left: 16px; position: relative;
-    }
-    .tl-bullets li::before {
-      content: '→'; position: absolute; left: 0;
-      color: var(--accent); font-size: 10px;
-    }
-    .tl-bullets li + li { margin-top: 4px; }
-
-    /* RESEARCH */
-    .research-grid { display: grid; gap: 12px; animation: fadeUp .7s .2s ease both; }
-
-    .r-card {
-      padding: 20px 24px; border: 1px solid var(--border); border-radius: 8px;
-      background: var(--surface);
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
-      transition: border-color .2s, background .2s; text-decoration: none; color: inherit;
-    }
-    .r-card:hover { border-color: rgba(var(--accent-rgb), .25); background: rgba(var(--accent-rgb), .03); }
-
-    .r-card-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14px; color: #fff; margin-bottom: 6px; }
-    .r-card-desc { font-size: 11px; color: var(--muted); line-height: 1.75; }
-
-    .r-card-tag {
-      flex-shrink: 0; font-size: 10px; padding: 3px 9px; border-radius: 999px;
-      border: 1px solid rgba(var(--accent-rgb), .2); color: var(--accent); background: var(--tag-bg);
-      white-space: nowrap; margin-top: 2px;
-    }
-
-    /* HACKATHONS */
-    .hack-list { display: grid; gap: 10px; animation: fadeUp .7s .2s ease both; }
-
-    .hack-item {
-      display: flex; align-items: flex-start; gap: 16px;
-      padding: 16px 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
-    }
-    .hack-medal { font-size: 20px; line-height: 1; flex-shrink: 0; margin-top: 2px; }
-    .hack-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: #fff; margin-bottom: 4px; }
-    .hack-desc { font-size: 11px; color: var(--muted2); line-height: 1.65; }
-    .hack-date { font-size: 10px; color: var(--muted); margin-top: 5px; }
-
-    /* OPERATING MODE */
-    .mode-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px;
-      animation: fadeUp .7s .2s ease both;
-    }
-    .mode-card {
-      padding: 18px 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
-    }
-    .mode-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: #fff; margin-bottom: 8px; }
-    .mode-desc { font-size: 11px; color: var(--muted2); line-height: 1.75; }
-
-    /* WRITING */
-    .writing-grid { display: grid; gap: 12px; animation: fadeUp .7s .2s ease both; }
-
-    .w-card {
-      padding: 18px 22px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
-      transition: border-color .2s, background .2s;
-    }
-    .w-card:hover { border-color: rgba(var(--accent-rgb), .2); background: rgba(var(--accent-rgb), .02); }
-
-    .w-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 10px; }
-    .w-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: #fff; line-height: 1.4; }
-
-    .w-cat {
-      flex-shrink: 0; font-size: 10px; padding: 2px 8px;
-      border-radius: 4px; border: 1px solid var(--border); color: var(--muted);
-    }
-
-    .w-hook {
-      font-size: 12px; color: var(--muted2); line-height: 1.75; font-style: italic;
-      border-left: 2px solid var(--accent2); padding-left: 12px;
-    }
-    .w-list {
-      list-style: none; border-left: 2px solid var(--accent2); padding-left: 12px;
-    }
-    .w-list li {
-      font-size: 11px; color: var(--muted2); line-height: 1.65; position: relative; padding-left: 14px;
-      font-weight: 300;
-    }
-    .w-list li + li { margin-top: 3px; }
-    .w-list li::before {
-      content: '→'; position: absolute; left: 0; color: var(--muted); font-size: 9px;
-    }
-
-    /* EDUCATION */
-    .education-grid { display: grid; gap: 12px; animation: fadeUp .7s .2s ease both; }
-    .edu-card {
-      padding: 18px 22px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
-      transition: border-color .2s, background .2s;
-    }
-    .edu-card:hover { border-color: rgba(var(--accent-rgb), .2); background: rgba(var(--accent-rgb), .02); }
-    .edu-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 8px; }
-    .edu-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; color: #fff; line-height: 1.4; }
-    .edu-date {
-      flex-shrink: 0; font-size: 10px; padding: 2px 8px; border-radius: 4px;
-      border: 1px solid rgba(var(--accent-rgb), .2); color: var(--accent); background: var(--tag-bg);
-    }
-    .edu-desc { font-size: 11px; color: var(--muted2); line-height: 1.75; }
-    .edu-list { list-style: none; margin-top: 10px; display: grid; gap: 5px; }
-    .edu-list li {
-      font-size: 11px; color: var(--muted2); line-height: 1.65; position: relative; padding-left: 14px;
-    }
-    .edu-list li::before {
-      content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 9px;
-    }
-    .edu-list strong { color: var(--text); font-weight: 500; }
-
-    /* STACK */
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; animation: fadeUp .7s .2s ease both; }
-    .pill {
-      font-size: 11px; padding: 5px 12px; border-radius: 4px;
-      border: 1px solid var(--border); color: var(--muted); background: var(--surface);
-    }
-
-    /* FOOTER */
-    footer {
-      margin-top: 60px; padding-top: 32px; border-top: 1px solid var(--border);
-      font-size: 11px; color: var(--muted);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; } 50% { opacity: .3; }
-    }
-
-    @media (max-width: 600px) {
-      .metrics { grid-template-columns: 1fr 1fr; }
-      .metrics .metric:last-child { grid-column: span 2; }
-      nav { padding: 0 18px; }
-      .nav-menu-btn { display: flex; }
-      .nav-links {
-        position: absolute; top: 52px; left: 0; right: 0; display: grid; gap: 0;
-        padding: 8px 18px 16px; background: rgba(8,9,11,.97); border-bottom: 1px solid var(--border);
-        transform: translateY(-8px); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
-      }
-      .nav-links a { display: block; padding: 13px 0; font-size: 11px; color: var(--muted2); }
-      .nav-toggle:checked ~ .nav-links { transform: translateY(0); opacity: 1; pointer-events: auto; }
-      .nav-toggle:checked + .nav-menu-btn span { background: transparent; }
-      .nav-toggle:checked + .nav-menu-btn span::before { background: var(--accent); transform: translateY(0) rotate(45deg); }
-      .nav-toggle:checked + .nav-menu-btn span::after { background: var(--accent); transform: translateY(-2px) rotate(-45deg); }
-      h1 { font-size: 2.25rem; }
-      .hero-cover { margin-top: 28px; }
-      .r-card { flex-direction: column; }
-      .mode-grid { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 420px) {
-      h1 { font-size: 2.05rem; }
-    }
-  </style>
-</head>
-<body>
-
-<nav>
-  <a href="/" class="nav-logo">Alex <span>Anokhin</span></a>
-  <input id="nav-toggle" class="nav-toggle" type="checkbox" aria-label="Toggle navigation" />
-  <label class="nav-menu-btn" for="nav-toggle" aria-hidden="true"><span></span></label>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="/projects">Projects</a></li>
-    <li><a href="/news">News</a></li>
-  </ul>
-</nav>
-
-<div class="container">
-
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "Alex Anokhin, Applied AI Engineering",
+    url: "https://olanokhin.com/",
+    image: "https://olanokhin.com/img/social-media-card.jpg",
+    founder: { "@id": "https://olanokhin.com/#person" },
+    areaServed: ["DE", "EU", "GB", "US"],
+    availableLanguage: ["en", "de"],
+    serviceType: services.map((s) => s.title),
+    address: { "@type": "PostalAddress", addressCountry: "DE" }
+  }
+];
+---
+<Base
+  title="Alex Anokhin | Applied AI Engineer for RAG, Document AI and AI Agents"
+  description="Freelance applied AI engineer in Germany. Production RAG, document AI, AI agents and AI quality and security audits, measured with evaluation sets. Book a call."
+  path="/"
+  jsonld={jsonld}
+>
   <!-- HERO -->
   <header class="hero">
     <p class="eyebrow">// olanokhin.com</p>
     <h1>Alex<br><span>Anokhin</span></h1>
     <p class="subtitle">
-      Founding AI Engineer · Forward-Deployed AI<br>
-      Production RAG · Agentic Systems · AI Security<br>
-      Turning ambiguous business problems into adopted AI systems.
+      Applied AI engineer for production RAG, document AI and AI agents.<br>
+      I turn messy business problems into AI systems that are measured, secure and maintainable.
     </p>
     <div class="status">
       <span class="status-dot"></span>
-      Freelance Applied AI Engineer · Mentor at Campus Founders · Heilbronn, Germany
+      Available for freelance projects · Germany · remote
     </div>
 
     <img
@@ -481,13 +173,13 @@ import "../styles/global.css";
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         olanokhin@gmail.com
       </a>
-      <a href="https://linkedin.com/in/olanokhin" target="_blank" rel="noopener" class="btn">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        linkedin.com/in/olanokhin
+      <a href="/career" class="btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+        Career &amp; CV
       </a>
-      <a href="https://github.com/olanokhin" target="_blank" rel="noopener" class="btn">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-        github.com/olanokhin
+      <a href="https://www.linkedin.com/in/olanokhin" target="_blank" rel="noopener" class="btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
       </a>
     </div>
 
@@ -507,518 +199,97 @@ import "../styles/global.css";
     </div>
   </header>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <p class="section-label">// about</p>
-    <div class="about-text">
-      <p>
-        I'm Alex — a <strong>founding-style AI engineer</strong> based in Heilbronn, Germany.
-        I work best where the problem is underspecified: the business owner has pain, the data is messy,
-        system boundaries are unclear, and someone needs to turn it into a production workflow.
-      </p>
-      <p>
-        My operating range is full lifecycle: discovery, solution design, evaluation, implementation,
-        deployment, adoption, and stakeholder ownership. Today I build an agentic RAG platform on Azure for a
-        facilities-management client (NDA) and advise startup teams at Campus Founders on AI architecture and
-        technical feasibility. At Exyte I independently scoped and delivered
-        AI initiatives across procurement, enterprise architecture, knowledge management, and governance.
-        At Wire I was the sole AI engineer on a cross-functional note-taking initiative spanning product,
-        mobile, backend, and security.
-      </p>
-      <p>
-        Before AI, I spent <em>10+ years in live technical production</em>: concerts, broadcasts,
-        corporate events, and protocol-controlled rooms where failures were public and recovery windows
-        were measured in seconds. That is where my production mindset comes from.
-      </p>
-      <p>
-        Outside employment, I build research and open-source systems around vector search, agent security,
-        trust infrastructure, and multi-agent review. I'm a 3x hackathon winner, accelerator winner,
-        AI-startup feasibility judge, and mentor.
-      </p>
+  <!-- SERVICES -->
+  <section id="services">
+    <p class="section-label">// services</p>
+    <div class="grid-4">
+      {services.map((s, i) => (
+        <div class="svc-card">
+          <div class="svc-num">0{i + 1}</div>
+          <div class="svc-title">{s.title}</div>
+          <div class="svc-desc">{s.desc}</div>
+          <ul class="svc-list">{s.points.map((pt) => <li>{pt}</li>)}</ul>
+          <div class="svc-meta">{s.meta}</div>
+        </div>
+      ))}
     </div>
   </section>
 
-  <!-- OPERATING MODE -->
-  <section id="mode">
-    <p class="section-label">// operating mode</p>
+  <!-- CASES -->
+  <section id="cases">
+    <p class="section-label">// selected work</p>
+    <div class="grid-4">
+      {cases.map((c) => (
+        <div class="case-card">
+          <span class="case-tag">{c.tag}</span>
+          <div class="case-title">{c.title}</div>
+          <div class="case-row"><b>Problem.</b> {c.problem}</div>
+          <div class="case-row"><b>Solution.</b> {c.solution}</div>
+          <div class="case-result">→ {c.result}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- HOW I WORK -->
+  <section id="how-i-work">
+    <p class="section-label">// how i work</p>
     <div class="mode-grid">
-      <div class="mode-card">
-        <div class="mode-title">Embed First</div>
-        <div class="mode-desc">Work directly with business owners and engineering teams until the real constraint is visible.</div>
-      </div>
-      <div class="mode-card">
-        <div class="mode-title">Define Evals Early</div>
-        <div class="mode-desc">Build test sets, scoring methods, and traceability before scaling prompts or adding orchestration.</div>
-      </div>
-      <div class="mode-card">
-        <div class="mode-title">Ship Narrow</div>
-        <div class="mode-desc">Scope the first useful workflow tightly, get adoption, then generalize from real usage.</div>
-      </div>
-      <div class="mode-card">
-        <div class="mode-title">Control Cost & Latency</div>
-        <div class="mode-desc">Prefer deterministic filtering, caching, and HITL controls before spending tokens blindly.</div>
-      </div>
+      {principles.map(([t, d]) => (
+        <div class="mode-card">
+          <div class="mode-title">{t}</div>
+          <div class="mode-desc">{d}</div>
+        </div>
+      ))}
+    </div>
+    <div class="contact-row">
+      <a href="https://drive.google.com/file/d/1Yg-OM82uO1DXLnS3fyM98ZHl4jFn35Kq/view" target="_blank" rel="noopener" class="btn">One-page overview (PDF) ↗</a>
     </div>
   </section>
 
-  <!-- WORK -->
-  <section id="work">
-    <p class="section-label">// work</p>
-    <div class="timeline">
-
-      <div class="tl-year-group">
-        <div class="tl-year">2026 — present</div>
-        <div class="tl-item" style="margin-bottom:10px;">
-          <div class="tl-line"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <div class="tl-title">Applied AI Engineer (Freelance)</div>
-                <div class="tl-company">Enterprise Knowledge Intelligence (NDA) · Germany (Remote) · Sep 2026 – present</div>
-              </div>
-              <span class="tl-tag freelance">Freelance</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>Agentic RAG platform for a facilities-management client, built directly with the business stakeholders: OCR/layout extraction, hybrid BM25 + vector retrieval, structured fact extraction and page-level citations, with search, chat and document-review interfaces.</li>
-              <li>Improved document-retrieval accuracy by <strong style="color:var(--accent)">16%</strong> and answer quality on open-ended stakeholder questions by <strong style="color:var(--accent)">30%</strong> over the production system; filing-place recommendation correct in 95% of cases.</li>
-              <li>Deployed on Azure EU with Document Intelligence, Container Apps, managed identity and scale-to-zero.</li>
-            </ul>
-          </div>
+  <!-- TERMS -->
+  <section id="terms">
+    <p class="section-label">// how we work together</p>
+    <div class="terms-grid">
+      {terms.map(([k, v]) => (
+        <div class="term">
+          <div class="term-k">{k}</div>
+          <div class="term-v">{v}</div>
         </div>
-
-        <div class="tl-item" style="margin-bottom:10px;">
-          <div class="tl-line"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <div class="tl-title">Technical Expert &amp; Mentor</div>
-                <div class="tl-company">Campus Founders · Heilbronn, Germany · Oct 2026 – present</div>
-              </div>
-              <span class="tl-tag venture">Advisory</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>Run 1:1 sessions with accelerator founders to review their tech stacks, assess the feasibility of proposed AI solutions and compare implementation options.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl-item" style="margin-bottom:10px;">
-          <div class="tl-line"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <div class="tl-title">AI Engineer Intern</div>
-                <div class="tl-company">Exyte Management GmbH · Stuttgart, Germany · Jan – Jul 2026</div>
-              </div>
-              <span class="tl-tag enterprise">Enterprise</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>Embedded directly with business owners and enterprise architects as de-facto owner of AI initiatives across enterprise architecture, procurement, knowledge management, and governance.</li>
-              <li>Enterprise Architecture AI Agent: designed, built, and evaluated in 4 weeks; achieved <strong style="color:var(--accent)">93% answer quality</strong> and 87% context-match in single-shot mode; deployed via Microsoft Copilot Studio.</li>
-              <li>Procurement Data Enrichment: reduced LLM input volume <strong style="color:var(--accent)">~8x</strong> from 1M rows to ~115k via deterministic non-Latin filtering, cross-session caching, glossary controls, and HITL refinement.</li>
-              <li>RFI Knowledge Management: replaced manual SharePoint/Excel search with hybrid RAG — BM25 + semantic retrieval + LLM reranker — with eval datasets, editing, versioning, and authorship traceability.</li>
-              <li>AI Governance Intake: replaced a ~1-week manual scoring cycle with automated prioritization, instant notifications, and auto-created tickets via Microsoft Forms, SharePoint, and Power Automate.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-line"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <div class="tl-title">CausLock</div>
-                <div class="tl-company">Governance Protocol · Human+AI Collaboration · Concept, paused</div>
-              </div>
-              <span class="tl-tag venture">Venture</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>Human+AI collaboration governance protocol with ticket-as-spine architecture linking Linear, GitHub, Slack, and Notion into an engineering knowledge graph.</li>
-              <li>Introduces Bus Factor Score, AI Slop Score, and Legacy Score metrics to track team resilience, AI-generated noise, and long-term maintainability.</li>
-              <li>Motivated by a concrete review asymmetry: Git was designed for human collaboration at roughly 100 words/minute, while AI agents operate at 200+ tokens/second, making traditional code review physically impossible at agent speed.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="tl-year-group">
-        <div class="tl-year">2025</div>
-
-        <div class="tl-item" style="margin-bottom:10px;">
-          <div class="tl-line"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <div class="tl-title">AI Integration Intern</div>
-                <div class="tl-company">Wire Germany GmbH · Berlin (Remote) · Apr – Sep 2025</div>
-              </div>
-              <span class="tl-tag enterprise">Enterprise</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>Built a working AI note-taking PoC in a single day and pitched it at company-wide sprint planning to ~100 people including the CTO; greenlit for production.</li>
-              <li>Sole AI engineer in a 3-month cross-functional implementation with Product, Design, Android, iOS, Backend, and Security; delivered as an MVP.</li>
-              <li>Cut meeting review time <strong style="color:var(--accent)">~4x</strong> via transcription + summarization service under strict security constraints, including custom-compiled FFmpeg and stripped I/O.</li>
-              <li>Built a Reminder Bot with custom NLP-to-cron parser and interactive button UI, replacing rigid slash commands for non-technical users.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-line"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <div class="tl-title">KIWI Knowhow</div>
-                <div class="tl-company">Co-founder & Tech Lead · Virtual Senior Engineer RAG Platform</div>
-              </div>
-              <span class="tl-tag venture">Venture</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>Multimodal RAG for engineering knowledge retrieval across text and diagrams from technical PDFs.</li>
-              <li>Won the CyberValley AI Founders pitch competition in the Stuttgart/Tuebingen accelerator ecosystem, earning 1st place and EUR 10,000 in AWS credits.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="tl-year-group">
-        <div class="tl-year">2024</div>
-
-        <div class="tl-item" style="margin-bottom:10px;">
-          <div class="tl-line"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <div class="tl-title">ClyrAI</div>
-                <div class="tl-company">Freelance · AI Content Strategy Agent</div>
-              </div>
-              <span class="tl-tag freelance">Freelance</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>LinkedIn brand-health agent: custom parser → AI agent → ready PDF report.</li>
-              <li>Cut reporting time <strong style="color:var(--accent)">~3x</strong> for SMM workflows.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl-item" style="margin-bottom:10px;">
-          <div class="tl-line"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <div class="tl-title">Abbey Tholey — Virtual Monk</div>
-                <div class="tl-company">Freelance · Context-Aware RAG Agent</div>
-              </div>
-              <span class="tl-tag freelance">Freelance</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>Digitized museum archives dating back to 634 AD — nearly 1,400 years of history — into an interactive RAG assistant with persistent session memory.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl-item" style="margin-bottom:10px;">
-          <div class="tl-line"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <div class="tl-title">GreeterAI</div>
-                <div class="tl-company">Co-founder & Solo Developer · Generative Video Greetings</div>
-              </div>
-              <span class="tl-tag venture">Venture</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>End-to-end generative video pipeline: LLM + xTTS + Wav2Lip for personalized greetings.</li>
-              <li>Built ~90% of the codebase over 3 months; generated and delivered 300+ personalized videos live at KI Festival Heilbronn.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-line"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <div class="tl-title">Tsunami 2025</div>
-                <div class="tl-company">Freelance · Career Intelligence Agent</div>
-              </div>
-              <span class="tl-tag freelance">Freelance</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>Conversational agent that maps user domains to labor market vulnerability quadrants and generates personalized 3-year upskilling roadmaps.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <div class="tl-year-group">
-        <div class="tl-year">2023</div>
-
-        <div class="tl-item" style="margin-bottom:10px;">
-          <div class="tl-line"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <div class="tl-title">Salesonic</div>
-                <div class="tl-company">Freelance · NLP-to-Sales Outreach Pipeline</div>
-              </div>
-              <span class="tl-tag freelance">Freelance</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>Engineered a fully automated NLP-to-sales-outreach pipeline by integrating LLMs with Apollo.io and Salesforge APIs.</li>
-              <li>Delivered a functional PoC before the founder's strategic market pivot.</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="tl-item">
-          <div class="tl-line"></div>
-          <div class="tl-card">
-            <div class="tl-header">
-              <div>
-                <div class="tl-title">Internal Educational Platform</div>
-                <div class="tl-company">Frontend Developer · React MVP</div>
-              </div>
-              <span class="tl-tag freelance">Freelance</span>
-            </div>
-            <ul class="tl-bullets">
-              <li>Developed the frontend MVP in ReactJS for an internal educational platform.</li>
-              <li>Adopted by 150+ students for project submission and progress tracking.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-
+      ))}
     </div>
   </section>
 
-  <!-- RESEARCH -->
-  <section id="research">
-    <p class="section-label">// research</p>
+  <!-- REFERENCES -->
+  <section id="references">
+    <p class="section-label">// references</p>
     <div class="research-grid">
-
-      <a href="https://github.com/olanokhin/bitplane-ann" target="_blank" rel="noopener" class="r-card">
+      <a href="https://drive.google.com/file/d/12dAlOwA8fWtJtyjrvQVW0wSvhhiG0YI2/view" target="_blank" rel="noopener" class="r-card">
         <div>
-          <div class="r-card-name">Bitplane-ANN</div>
-          <div class="r-card-desc">
-            8-bit progressive vector search storing embeddings as compact codes instead of float32.
-            Demonstrates ~4x storage reduction with 99.8-99.9% Recall@10 on 1M-vector text and vision datasets via progressive filtering + reranking.
-          </div>
+          <div class="r-card-name">Exyte: recommendations</div>
+          <div class="r-card-desc">Feedback from business owners and enterprise architects on four AI initiatives delivered in 2026.</div>
         </div>
-        <span class="r-card-tag">Paper · DOI</span>
+        <span class="r-card-tag">PDF ↗</span>
       </a>
-
-      <a href="https://github.com/olanokhin/agent-security-skill" target="_blank" rel="noopener" class="r-card">
+      <a href="https://drive.google.com/file/d/1OvNNoW_DaLUKvN0GbUMHvN7u8obr_qR9/view" target="_blank" rel="noopener" class="r-card">
         <div>
-          <div class="r-card-name">Agent Security Skill</div>
-          <div class="r-card-desc">
-            OWASP-aligned security-review skill for coding agents.
-            Covers 33 categories across LLM, RAG, MCP, tool, and agentic systems; supports Claude Code, Codex, Cursor, Copilot, and Windsurf.
-          </div>
+          <div class="r-card-name">Wire: reference letter</div>
+          <div class="r-card-desc">Reference for the AI note-taking service, from proof of concept to MVP.</div>
         </div>
-        <span class="r-card-tag">Open Source</span>
+        <span class="r-card-tag">PDF ↗</span>
       </a>
-
-      <a href="https://github.com/olanokhin/ata-protocol" target="_blank" rel="noopener" class="r-card">
-        <div>
-          <div class="r-card-name">ATA Protocol</div>
-          <div class="r-card-desc">
-            Authorization Type Attestation: IETF Internet-Draft for verifying authorization origin in human- vs AI-authorized communication.
-            Working PoC includes MCP server and header-level protocol implementation.
-          </div>
-        </div>
-        <span class="r-card-tag">IETF Draft · HF Demo</span>
-      </a>
-
-      <a href="https://github.com/olanokhin/cpar-framework" target="_blank" rel="noopener" class="r-card">
-        <div>
-          <div class="r-card-name">CPAR Framework</div>
-          <div class="r-card-desc">
-            Cross-provider multi-agent peer review with independent web-searching reviewers.
-            Outperformed a single-model baseline on 15/15 criteria in blind A/B evaluation.
-          </div>
-        </div>
-        <span class="r-card-tag">Multi-Agent</span>
-      </a>
-
     </div>
   </section>
 
-  <!-- HACKATHONS -->
-  <section id="hackathons">
-    <p class="section-label">// hackathons — 3× 1st place</p>
-    <div class="hack-list">
-
-      <div class="hack-item">
-        <div class="hack-medal">🥇</div>
-        <div>
-          <div class="hack-title">Future City Hackathon — HHN & 42 Heilbronn</div>
-          <div class="hack-desc">AI agent for automated grid connection requests — end-to-end processing of PV and energy storage infrastructure documents.</div>
-          <div class="hack-date">November 2025</div>
-        </div>
-      </div>
-
-      <div class="hack-item">
-        <div class="hack-medal">🥇</div>
-        <div>
-          <div class="hack-title">Make.com Hackathon — 42 Heilbronn</div>
-          <div class="hack-desc">Automated Next.js internship platform integrating 42 Intra API, Google Sheets, and email workflows.</div>
-          <div class="hack-date">July 2025</div>
-        </div>
-      </div>
-
-      <div class="hack-item">
-        <div class="hack-medal">🥇</div>
-        <div>
-          <div class="hack-title">Wire × Schwarz IT Hackathon</div>
-          <div class="hack-desc">Whisper voice transcription + chat summary AI features. Built the evening before the demo. Directly resulted in an internship offer at Wire.</div>
-          <div class="hack-date">November 2024</div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- COMMUNITY -->
-  <section id="writing">
-    <p class="section-label">// startup & community</p>
-    <div class="writing-grid">
-
-      <div class="w-card">
-        <div class="w-header">
-          <div class="w-title">Campus Founders</div>
-          <span class="w-cat">Judge · Mentor</span>
-        </div>
-        <ul class="w-list">
-          <li>AI Start 2024 — participant</li>
-          <li>AI Start 2025 — pitch finalist</li>
-          <li>AI Founders 2025 — founder program</li>
-          <li>AI Start April 2026 — technical feasibility judge</li>
-          <li>Technical expert &amp; mentor — since Oct 2026</li>
-        </ul>
-      </div>
-
-      <div class="w-card">
-        <div class="w-header">
-          <div class="w-title">CyberValley AI Founders</div>
-          <span class="w-cat">Pitch Winner</span>
-        </div>
-        <div class="w-hook">Winner of the 2025 pitch competition in the Stuttgart/Tuebingen accelerator ecosystem: 1st place and EUR 10,000 in AWS credits.</div>
-      </div>
-
-      <div class="w-card">
-        <div class="w-header">
-          <div class="w-title">AppliedAI Meetup Speaker</div>
-          <span class="w-cat">Agents</span>
-        </div>
-        <div class="w-hook">Live demo of an autonomous agent architecture in n8n: autonomous loop, skill bank, Python execution sandbox, and Telegram interface in 7 workflow nodes.</div>
-      </div>
-
-      <div class="w-card">
-        <div class="w-header">
-          <div class="w-title">42 Heilbronn AI Club</div>
-          <span class="w-cat">Founder · Organizer</span>
-        </div>
-        <div class="w-hook">Founded and organized the AI Club with 78 members; led hands-on workshops teaching RAG architecture and LLM systems. Built and deployed a Hybrid RAG FAQ agent on the Notion wiki using hierarchical chunking, hypothetical question generation per chunk, and hybrid vector + keyword retrieval to automate new student onboarding queries.</div>
-      </div>
-
-      <div class="w-card">
-        <div class="w-header">
-          <div class="w-title">Operational Background</div>
-          <span class="w-cat">Production</span>
-        </div>
-        <div class="w-hook">100+ live events per year before AI: concerts, broadcasts, conferences, and high-profile productions where recovery windows were measured in seconds.</div>
-      </div>
-
-      <div class="w-card">
-        <div class="w-header">
-          <div class="w-title">Commercial Instinct</div>
-          <span class="w-cat">Go-to-market</span>
-        </div>
-        <div class="w-hook">Built and toured a commercial cover band; worked in high-ticket real-estate sales; used drone-view marketing and TikTok distribution before it became normal in the local market.</div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="education">
-    <p class="section-label">// education</p>
-    <div class="education-grid">
-      <div class="edu-card">
-        <div class="edu-header">
-          <div class="edu-title">42 Heilbronn — Core Curriculum Certificate</div>
-          <span class="edu-date">Oct 2023 – Aug 2025</span>
-        </div>
-        <div class="edu-desc">Tuition-free, peer-evaluated software engineering program in Heilbronn, Germany. Completed 6 progressive ranks with 100% pass rate on all exams and 1,800+ hours of project-based C/C++ systems programming.</div>
-        <ul class="edu-list">
-          <li><strong>Key projects:</strong> ft_transcendence — led 5-person team building a real-time multiplayer 3D web platform with WebSockets, Fastify, and React; designed and implemented the AI opponent.</li>
-          <li><strong>Systems projects:</strong> ft_irc — led 3-person team implementing a full IRC server in C++ from scratch (175h); miniRT — ray tracer rendering 3D scenes in C (280h); minishell — mini bash with signals, pipes, and env variables in C (210h).</li>
-          <li><strong>Skills developed:</strong> imperative and OOP programming, algorithms, system programming, networking, Linux/sysadmin, and full-stack web.</li>
-          <li><strong>Partner engineering visits:</strong> Audi, Mercedes-AMG, MHP, T-Systems, Vector, XL2, Schwarz Digits.</li>
-          <li><strong>Industry workshops at 42:</strong> Aleph Alpha on LLM fine-tuning, AWS, EY on code licensing in the AI era, Schwarz IT on computer-vision detection.</li>
-        </ul>
-      </div>
-      <div class="edu-card">
-        <div class="edu-header">
-          <div class="edu-title">TUM Campus Heilbronn — Foundations and Application of Generative AI (CITHN2014)</div>
-          <span class="edu-date">Mar – Jul 2024</span>
-        </div>
-        <div class="edu-desc">Bachelor-level course by Prof. Chunyang Chen, Chair of Software Engineering & AI. Covered Transformer architecture, LLMs, prompt engineering, fine-tuning, open-source models such as LLaMA, and GenAI security and ethics. Presented GreeterAI at the course's final pitch session.</div>
-      </div>
-      <div class="edu-card">
-        <div class="edu-header">
-          <div class="edu-title">Hochschule Heilbronn (HHN) — Autonomous Systems: Deep Learning</div>
-          <span class="edu-date">Mar – Jul 2024</span>
-        </div>
-        <div class="edu-desc">Master-level course in Automotive Systems Engineering by Prof. Nicolaj Stache. Covered neural networks, CNNs, transfer learning, GANs, Transformers, and reinforcement learning, with practical modules in NumPy and TensorFlow.</div>
-      </div>
-      <div class="edu-card">
-        <div class="edu-header">
-          <div class="edu-title">SNU by V. Dal, Ukraine — Bachelor of Finance</div>
-          <span class="edu-date">2007–2011</span>
-        </div>
-        <div class="edu-desc">Recognized by ZAB in Germany as fully equivalent to a German university degree.</div>
+  <!-- CTA -->
+  <section id="contact">
+    <div class="cta-box">
+      <h2>Have an AI problem worth solving?</h2>
+      <p>Tell me what you are trying to do and what data you have. In a 30-minute call we find out whether AI fits and what a first milestone would look like.</p>
+      <div class="contact-row">
+        <a href="https://calendly.com/olanokhin" target="_blank" rel="noopener" class="btn btn-primary">Book a call</a>
+        <a href="mailto:olanokhin@gmail.com" class="btn">olanokhin@gmail.com</a>
       </div>
     </div>
   </section>
-
-  <!-- STACK -->
-  <section>
-    <p class="section-label">// stack</p>
-    <div class="pills">
-      <span class="pill">Python</span>
-      <span class="pill">TypeScript / JS</span>
-      <span class="pill">C / C++</span>
-      <span class="pill">Kotlin</span>
-      <span class="pill">RAG · Graph RAG</span>
-      <span class="pill">Hybrid RAG</span>
-      <span class="pill">Autonomous Agents</span>
-      <span class="pill">MCP</span>
-      <span class="pill">RAG Evaluation</span>
-      <span class="pill">LangGraph</span>
-      <span class="pill">LangChain</span>
-      <span class="pill">Langfuse</span>
-      <span class="pill">OWASP AI Security</span>
-      <span class="pill">FAISS · pgvector · HNSW</span>
-      <span class="pill">BM25</span>
-      <span class="pill">OCR · Document AI</span>
-      <span class="pill">Whisper</span>
-      <span class="pill">LiveKit</span>
-      <span class="pill">Gradio · Streamlit</span>
-      <span class="pill">FastAPI</span>
-      <span class="pill">ReactJS · Next.js</span>
-      <span class="pill">Azure AI Foundry</span>
-      <span class="pill">Docker · Linux</span>
-      <span class="pill">GitHub Actions · Azure DevOps</span>
-    </div>
-  </section>
-
-  <footer>
-    <span>© 2026 Alex Anokhin · <a href="/impressum" style="color:inherit;">Impressum</a> · <a href="/datenschutz" style="color:inherit;">Datenschutz</a></span>
-    <span>Heilbronn, Germany · remote-first · authorized to work in the EU</span>
-  </footer>
-
-</div>
-</body>
-</html>
+</Base>

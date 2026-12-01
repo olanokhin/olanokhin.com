@@ -1,27 +1,50 @@
 ---
 import Base from "../layouts/Base.astro";
 
-const description = "Research, publications, and open source projects by Alex Anokhin.";
+const description = "Open source AI projects and research by Alex Anokhin: a Qwen3-architecture model on an ESP32, an in-browser interpretability studio, MCP research tools, AI security skills and vector search papers.";
 
 const projects = [
+  {
+    name: "micro-qwen3",
+    href: "https://github.com/olanokhin/micro-qwen3-esp32",
+    summary: "A 1M-parameter Qwen3-architecture model trained from scratch, running on an ESP32-S3.",
+    desc: "A 1.06M-parameter language model with the Qwen3 architecture, trained from scratch in MLX: own BPE tokenizer, pretraining, quantisation-aware instruction tuning and constrained FSM decoding, with logit parity against Qwen3 in mlx-lm. The same C inference core runs standalone on an ESP32-S3 microcontroller at 70+ tokens per second over Wi-Fi, using the chip's PIE vector instructions. Design choices were settled by grid experiments, not guesswork. The repository holds the firmware, inference core, training code and logs.",
+    tag: "Small Models",
+    meta: "C · Python · MLX · Apache-2.0 · release v1.2.2",
+    links: [
+      { label: "HF Weights", href: "https://huggingface.co/olanokhin/micro-qwen3", kind: "hf" }
+    ]
+  },
+  {
+    name: "TensorLupa",
+    href: "https://github.com/olanokhin/tensorlupa",
+    summary: "A magnifying glass for neural networks, running a real model in the browser.",
+    desc: "Zero-dependency C/WebAssembly studio that runs micro-qwen3 directly in the browser and shows what the model does at every step: the candidate tokens it weighs, the one it picks, and where each attention head and layer looks. Built to make model behaviour visible instead of abstract, for debugging and for teaching how transformers work.",
+    tag: "Interpretability",
+    meta: "C · WebAssembly · JavaScript · Apache-2.0 · live studio",
+    links: [
+      { label: "Live Studio", href: "https://tensorlupa.com", kind: "web" }
+    ]
+  },
   {
     name: "agent-security-skill",
     href: "https://github.com/olanokhin/agent-security-skill",
     summary: "OWASP-aligned AI security review skill for coding agents.",
-    desc: "Portable security review skill for Claude Code, Codex, Cursor, Copilot, and Windsurf. Packages OWASP LLM 2025, GenAI, and agentic security guidance into instructions that coding agents can apply during code generation, edits, and PR review. Covers 33 categories across LLM, RAG, MCP, tool, memory, permission, approval-flow, and orchestration risks.",
+    desc: "Native skills for Claude Code and Codex, plus instruction files for Cursor, Copilot and Windsurf, that let coding agents run an AI security review during code generation, edits and pull-request review. Checks 33 risks: the OWASP Top 10 for LLM Applications 2025, OWASP Agentic 2026 guidance, and applied checks for RAG, MCP, tools, memory, permissions and approval flows. Ships with a reproducible adversarial evaluation of recall, false positives and prompt-injection resistance.",
     tag: "AI Security",
-    meta: "Python · MIT · 33 checks · 5 agent surfaces",
+    meta: "Python · MIT · 33 risk checks · 5 agent surfaces",
     links: []
   },
   {
     name: "openresearch-mcp",
     href: "https://github.com/olanokhin/openresearch-mcp",
-    summary: "Zero-auth multi-source research MCP server for AI agents.",
-    desc: "Research MCP server that gives MCP-compatible agents access to web search, webpages, PDFs, GitHub repositories, Hacker News, Stack Overflow, OpenAlex, Semantic Scholar, arXiv, and YouTube transcripts without requiring API keys. Supports stdio for desktop clients and HTTP for agent stacks that connect to a local MCP endpoint.",
+    summary: "Zero-auth, security-hardened research MCP server for AI agents.",
+    desc: "API-key-free research MCP server with 22 read-only tools across the web, academic papers and PDFs, GitHub, news, weather, macro and finance data, SEC filings, biomedical sources, Bluesky and YouTube. Runs over stdio for desktop clients and HTTP for agent stacks, with SSRF and prompt-injection defences, CI on Python 3.11 to 3.13 and OIDC publishing to PyPI. Listed in the official MCP Registry.",
     tag: "MCP Research",
-    meta: "Python · MCP · zero API keys · stdio + HTTP",
+    meta: "Python · Apache-2.0 · v0.2.1 · 22 tools · stdio + HTTP",
     links: [
-      { label: "PyPI", href: "https://pypi.org/project/openresearch-mcp/", kind: "pypi" }
+      { label: "PyPI", href: "https://pypi.org/project/openresearch-mcp/", kind: "pypi" },
+      { label: "MCP Registry", href: "https://registry.modelcontextprotocol.io/", kind: "web" }
     ]
   },
   {
@@ -70,7 +93,7 @@ const projects = [
     ]
   },
   {
-    name: "RCI — Recursive Convergent Inference",
+    name: "RCI: Recursive Convergent Inference",
     href: "https://github.com/olanokhin/rci-inference",
     summary: "Bottom-up MoE expansion until output convergence.",
     desc: "Recursive Convergent Inference proposes dynamic module expansion for neural inference: start from a minimal active expert subset, expand through an affinity graph, and stop when the model's next-token distribution converges. Evaluated on OLMoE-1B-7B across 150 reasoning tasks, with the notable finding that the model's computational demand diverges from human difficulty labels.",
@@ -114,6 +137,12 @@ const projects = [
               </a>
               {project.links.map((link) => (
                 <a class="resource-btn" href={link.href} target="_blank" rel="noopener" aria-label={`Open ${project.name} ${link.label}`}>
+                  {link.kind === "web" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>
+                  )}
+                  {link.kind === "pypi" && (
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
+                  )}
                   {link.kind === "hf" && (
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 11v2"/><path d="M16 11v2"/><path d="M6.5 16.5c1.5 1 3.3 1.5 5.5 1.5s4-.5 5.5-1.5"/><path d="M5 9.5c0-3.6 3-6.5 7-6.5s7 2.9 7 6.5V14c0 3.9-3.1 7-7 7s-7-3.1-7-7V9.5Z"/></svg>
                   )}

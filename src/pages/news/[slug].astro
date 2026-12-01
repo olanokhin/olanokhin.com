@@ -19,6 +19,7 @@ const image = post.data.image ? `https://olanokhin.com${post.data.image}` : "htt
   description={post.data.summary ?? post.data.title}
   path={`/news/${slug}/`}
   active="news"
+  noindex
   ogType="article"
   image={image}
   imageWidth={post.data.image ? 1264 : 1536}

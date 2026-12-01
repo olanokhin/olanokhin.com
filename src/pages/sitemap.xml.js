@@ -21,8 +21,8 @@ export async function GET() {
     urlEntry("/about", undefined, "0.6"),
     urlEntry("/projects", undefined, "0.8"),
     urlEntry("/impressum", undefined, "0.1"),
-    urlEntry("/datenschutz", undefined, "0.1"),
-    urlEntry("/news", undefined, "0.8")
+    urlEntry("/datenschutz", undefined, "0.1")
+
   ];
   const newsPages = posts.map((post) => {
     const slug = post.data.slug ?? post.id;
@@ -35,7 +35,6 @@ export async function GET() {
       '<?xml version="1.0" encoding="UTF-8"?>',
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
       ...staticPages,
-      ...newsPages,
       "</urlset>"
     ].join("\n"),
     {

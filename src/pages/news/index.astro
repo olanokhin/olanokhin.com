@@ -12,6 +12,7 @@ const posts = (await getCollection("news", ({ data }) => data.status === "publis
   description={description}
   path="/news"
   active="news"
+  noindex
 >
 
     <p class="eyebrow">// news</p>

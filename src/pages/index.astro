@@ -55,9 +55,6 @@ import "../styles/global.css";
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png" />
   <link rel="manifest" href="/favicon_io/site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { margin: 0; padding: 0; }
 
@@ -461,7 +458,7 @@ import "../styles/global.css";
     </p>
     <div class="status">
       <span class="status-dot"></span>
-      Currently @ Exyte · Heilbronn, Germany
+      Freelance Applied AI Engineer · Mentor at Campus Founders · Heilbronn, Germany
     </div>
 
     <img
@@ -476,7 +473,11 @@ import "../styles/global.css";
     />
 
     <div class="contact-row">
-      <a href="mailto:olanokhin@gmail.com" class="btn btn-primary">
+      <a href="https://calendly.com/olanokhin" target="_blank" rel="noopener" class="btn btn-primary">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        Book a call
+      </a>
+      <a href="mailto:olanokhin@gmail.com" class="btn">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
         olanokhin@gmail.com
       </a>
@@ -492,16 +493,16 @@ import "../styles/global.css";
 
     <div class="metrics">
       <div class="metric">
-        <div class="metric-num">93%</div>
-        <div class="metric-label">EA assistant<br>answer quality</div>
+        <div class="metric-num">+30%</div>
+        <div class="metric-label">Answer quality<br>vs. production system</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">+16%</div>
+        <div class="metric-label">Document retrieval<br>accuracy</div>
       </div>
       <div class="metric">
         <div class="metric-num">8×</div>
         <div class="metric-label">LLM input reduction<br>1M → 115k rows</div>
-      </div>
-      <div class="metric">
-        <div class="metric-num">4×</div>
-        <div class="metric-label">Meeting review<br>speedup @ Wire</div>
       </div>
     </div>
   </header>
@@ -517,7 +518,9 @@ import "../styles/global.css";
       </p>
       <p>
         My operating range is full lifecycle: discovery, solution design, evaluation, implementation,
-        deployment, adoption, and stakeholder ownership. At Exyte I independently scoped and delivered
+        deployment, adoption, and stakeholder ownership. Today I build an agentic RAG platform on Azure for a
+        facilities-management client (NDA) and advise startup teams at Campus Founders on AI architecture and
+        technical feasibility. At Exyte I independently scoped and delivered
         AI initiatives across procurement, enterprise architecture, knowledge management, and governance.
         At Wire I was the sole AI engineer on a cross-functional note-taking initiative spanning product,
         mobile, backend, and security.
@@ -570,8 +573,42 @@ import "../styles/global.css";
           <div class="tl-card">
             <div class="tl-header">
               <div>
-                <div class="tl-title">AI Engineer</div>
-                <div class="tl-company">Exyte Management GmbH · Stuttgart, Germany</div>
+                <div class="tl-title">Applied AI Engineer (Freelance)</div>
+                <div class="tl-company">Enterprise Knowledge Intelligence (NDA) · Germany (Remote) · Sep 2026 – present</div>
+              </div>
+              <span class="tl-tag freelance">Freelance</span>
+            </div>
+            <ul class="tl-bullets">
+              <li>Agentic RAG platform for a facilities-management client, built directly with the business stakeholders: OCR/layout extraction, hybrid BM25 + vector retrieval, structured fact extraction and page-level citations, with search, chat and document-review interfaces.</li>
+              <li>Improved document-retrieval accuracy by <strong style="color:var(--accent)">16%</strong> and answer quality on open-ended stakeholder questions by <strong style="color:var(--accent)">30%</strong> over the production system; filing-place recommendation correct in 95% of cases.</li>
+              <li>Deployed on Azure EU with Document Intelligence, Container Apps, managed identity and scale-to-zero.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item" style="margin-bottom:10px;">
+          <div class="tl-line"></div>
+          <div class="tl-card">
+            <div class="tl-header">
+              <div>
+                <div class="tl-title">Technical Expert &amp; Mentor</div>
+                <div class="tl-company">Campus Founders · Heilbronn, Germany · Oct 2026 – present</div>
+              </div>
+              <span class="tl-tag venture">Advisory</span>
+            </div>
+            <ul class="tl-bullets">
+              <li>Run 1:1 sessions with accelerator founders to review their tech stacks, assess the feasibility of proposed AI solutions and compare implementation options.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tl-item" style="margin-bottom:10px;">
+          <div class="tl-line"></div>
+          <div class="tl-card">
+            <div class="tl-header">
+              <div>
+                <div class="tl-title">AI Engineer Intern</div>
+                <div class="tl-company">Exyte Management GmbH · Stuttgart, Germany · Jan – Jul 2026</div>
               </div>
               <span class="tl-tag enterprise">Enterprise</span>
             </div>
@@ -591,7 +628,7 @@ import "../styles/global.css";
             <div class="tl-header">
               <div>
                 <div class="tl-title">CausLock</div>
-                <div class="tl-company">Governance Protocol · Human+AI Collaboration · In Progress</div>
+                <div class="tl-company">Governance Protocol · Human+AI Collaboration · Concept, paused</div>
               </div>
               <span class="tl-tag venture">Venture</span>
             </div>
@@ -612,14 +649,14 @@ import "../styles/global.css";
           <div class="tl-card">
             <div class="tl-header">
               <div>
-                <div class="tl-title">AI Integration Engineer</div>
+                <div class="tl-title">AI Integration Intern</div>
                 <div class="tl-company">Wire Germany GmbH · Berlin (Remote) · Apr – Sep 2025</div>
               </div>
               <span class="tl-tag enterprise">Enterprise</span>
             </div>
             <ul class="tl-bullets">
               <li>Built a working AI note-taking PoC in a single day and pitched it at company-wide sprint planning to ~100 people including the CTO; greenlit for production.</li>
-              <li>Sole AI engineer in a 3-month cross-functional implementation with Product, Design, Android, iOS, Backend, and Security; reached internal staging.</li>
+              <li>Sole AI engineer in a 3-month cross-functional implementation with Product, Design, Android, iOS, Backend, and Security; delivered as an MVP.</li>
               <li>Cut meeting review time <strong style="color:var(--accent)">~4x</strong> via transcription + summarization service under strict security constraints, including custom-compiled FFmpeg and stripped I/O.</li>
               <li>Built a Reminder Bot with custom NLP-to-cron parser and interactive button UI, replacing rigid slash commands for non-technical users.</li>
             </ul>
@@ -857,7 +894,7 @@ import "../styles/global.css";
           <li>AI Start 2025 — pitch finalist</li>
           <li>AI Founders 2025 — founder program</li>
           <li>AI Start April 2026 — technical feasibility judge</li>
-          <li>Campus Founders — mentor pool member</li>
+          <li>Technical expert &amp; mentor — since Oct 2026</li>
         </ul>
       </div>
 
@@ -978,7 +1015,7 @@ import "../styles/global.css";
   </section>
 
   <footer>
-    <span>© 2026 Alex Anokhin</span>
+    <span>© 2026 Alex Anokhin · <a href="/impressum" style="color:inherit;">Impressum</a> · <a href="/datenschutz" style="color:inherit;">Datenschutz</a></span>
     <span>Heilbronn, Germany · remote-first · authorized to work in the EU</span>
   </footer>
 

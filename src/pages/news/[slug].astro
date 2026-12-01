@@ -78,9 +78,6 @@ const image = post.data.image ? `https://olanokhin.com${post.data.image}` : "htt
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon_io/favicon-32x32.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png" />
   <link rel="manifest" href="/favicon_io/site.webmanifest" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { margin: 0; padding: 0; }
     body { background: var(--bg); color: var(--text); font-family: 'JetBrains Mono', monospace; min-height: 100vh; }
@@ -149,7 +146,7 @@ const image = post.data.image ? `https://olanokhin.com${post.data.image}` : "htt
       <div class="sources-title">Sources</div>
       {post.data.source_urls.map((url) => <a href={url} target="_blank" rel="noopener">{url}</a>)}
     </section>
-    <footer><a href="/news" style="color:var(--accent);text-decoration:none;">Back to news</a></footer>
+    <footer><a href="/news" style="color:var(--accent);text-decoration:none;">Back to news</a> · <a href="/impressum" style="color:inherit;">Impressum</a> · <a href="/datenschutz" style="color:inherit;">Datenschutz</a></footer>
   </main>
 </body>
 </html>

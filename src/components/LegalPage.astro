@@ -1,0 +1,58 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  path: string;
+}
+
+const { title, path } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} · Alex Anokhin</title>
+  <meta name="robots" content="noindex, follow" />
+  <meta name="theme-color" content="#08090b" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="canonical" href={`https://olanokhin.com${path}`} />
+  <link rel="icon" type="image/x-icon" href="/favicon_io/favicon.ico" />
+  <style>
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 48px 24px 64px; }
+    .back { color: var(--accent); text-decoration: none; font-size: 12px; }
+    h1 { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 34px; margin: 24px 0 28px; }
+    :global(h2) { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px; margin: 32px 0 8px; }
+    :global(p), :global(li) { color: var(--muted2); }
+    :global(main a) { color: var(--accent); }
+    :global(strong) { color: var(--text); font-weight: 500; }
+    footer {
+      margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--border);
+      font-size: 11px; color: var(--muted);
+      display: flex; gap: 16px; flex-wrap: wrap;
+    }
+    footer a { color: var(--muted2); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="/">← olanokhin.com</a>
+    <h1>{title}</h1>
+    <slot />
+    <footer>
+      <span>© 2026 Alex Anokhin</span>
+      <a href="/impressum">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -16,7 +16,9 @@ pixel font sizes, inline styles or one-off spacing.
    warm. Text greys have no hue at all.
 5. **Surfaces are opaque.** Any fill behind text, including hover, open and highlighted
    states, is a solid colour: tints are the accent mixed into `--surface`, never a
-   transparent overlay that lets the background grid show through.
+   transparent overlay that lets the background grid show through. Dark blue tints sit at
+   OKLCH hue 270, slightly more violet than the accent (262), because a dark tint of the
+   accent's own hue reads greenish.
 6. **Hierarchy by size steps, not by bold alone.** A title is at least one step above its text.
 
 ## Colour
@@ -25,7 +27,7 @@ pixel font sizes, inline styles or one-off spacing.
 |---|---|---|
 | `--bg` | `#08090c` | page background, cooled toward the accent |
 | `--surface` | `#101216` | cards, metrics, buttons, cooled toward the accent |
-| `--surface-tint` | blue 4% in surface | hover and open cards, `.cta-box`, loop fill |
+| `--surface-tint` | `#141720` (OKLCH .205 .019 270) | hover and open cards, `.cta-box`, loop fill |
 | `--line` | white 7% | card borders, dividers, background grid |
 | `--line-strong` | white 13% | button borders, row dividers, photos |
 | `--text-strong` | `#f2f2f2` | headings |
@@ -33,11 +35,11 @@ pixel font sizes, inline styles or one-off spacing.
 | `--text-body` | `#bdbdbd` | running text |
 | `--text-muted` | `#8c8c8c` | meta, captions, labels |
 | `--accent` | `#4f8cff` | brand blue: links, numbers, labels, focus, active nav |
-| `--accent-soft` / `--accent-strong` | blue 8% / 13% in surface | chip and primary-button fill, its hover |
+| `--accent-soft` / `--accent-strong` | `#171b29` / `#1b2135` (OKLCH hue 270) | chip and primary-button fill, its hover |
 | `--accent-line` | blue 28% | tinted borders |
 | `--cta` | `#ffb03b` | amber: the call to action and key items |
 | `--cta-ink` | `#1a1203` | text on amber |
-| `--cta-soft` | amber 7% in surface | `.chip-cta` fill |
+| `--cta-soft` | amber 7% mixed into surface | `.chip-cta` fill |
 
 **Blue and amber are complementary** (hues about 219° and 36°, roughly 180° apart), so
 amber stands out on a blue page. Keep it that way:
@@ -126,5 +128,5 @@ markup should use the component classes above.
 | Use amber for the one main action | Use amber for decoration or a second button |
 | Use `--sp-*` for every margin, padding and gap | Use one-off values like 9px or 22px |
 | Add a token when a value is truly new | Write a hex value or `style=""` in a page |
-| Mix a tint into `--surface` with `color-mix` | Use a transparent `rgba()` fill behind text |
+| Use the opaque tint tokens behind text | Use a transparent `rgba()` fill behind text |
 | Keep text greys hue-free | Tint text greys, or warm the background |

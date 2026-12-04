@@ -28,17 +28,19 @@
   /* Color: accent (brand blue) and call to action (amber) */
   --accent: #4f8cff;
   --accent-rgb: 79,140,255;
-  --accent-line: rgba(var(--accent-rgb), .28);
-  /* Tinted fills are opaque: the accent mixed into the surface, so the background grid
-     never shows through text on hover, open or highlighted states. */
-  --surface-tint: color-mix(in srgb, var(--accent) 4%, var(--surface));   /* hover, open, highlight */
-  --accent-soft: color-mix(in srgb, var(--accent) 8%, var(--surface));    /* chips, primary button */
-  --accent-strong: color-mix(in srgb, var(--accent) 13%, var(--surface)); /* primary button hover */
+  --accent-line: oklch(.657 .182 270 / .28); /* the accent at hue 270, see below */
+  /* Tinted fills are opaque, so the background grid never shows through text on hover,
+     open or highlighted states. They sit at OKLCH hue 270, a few degrees more violet than
+     the accent (262): at this low brightness the accent's own hue reads greenish
+     (Bezold-Brücke shift), and 270 is also the hue of --bg and --surface. */
+  --surface-tint: oklch(.205 .019 270);   /* #141720  hover, open, highlight */
+  --accent-soft: oklch(.226 .028 270);    /* #171b29  chips, primary button */
+  --accent-strong: oklch(.253 .039 270);  /* #1b2135  primary button hover */
   --cta: #ffb03b;
   --cta-rgb: 255,176,59;
   --cta-hover: #ffc066;
   --cta-ink: #1a1203;
-  --cta-soft: color-mix(in srgb, var(--cta) 7%, var(--surface));
+  --cta-soft: color-mix(in oklab, var(--cta) 7%, var(--surface));
 
   /* Type: families */
   --font-logo: 'Syne', sans-serif;

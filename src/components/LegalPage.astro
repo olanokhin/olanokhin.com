@@ -17,10 +17,8 @@ const { title, path } = Astro.props;
 </Base>
 
 <style>
-  .legal { font-size: 12px; line-height: 1.85; }
-  .legal :global(h2) { font-family: var(--font-heading); font-weight: 700; font-size: 15px; color: #fff; margin: 30px 0 8px; }
-  .legal :global(p), .legal :global(li) { color: var(--muted2); }
-  .legal :global(ul) { padding-left: 18px; }
-  .legal :global(a) { color: var(--accent); }
-  .legal .page-title { margin-bottom: 24px; }
+  .legal { font-size: var(--fs-base); line-height: 1.75; color: var(--text-body); max-width: var(--measure); }
+  .legal :global(h2) { margin: var(--sp-6) 0 var(--sp-2); font-size: var(--fs-md); font-weight: 700; color: var(--text-strong); }
+  .legal :global(ul) { padding-left: var(--sp-5); }
+  .legal .page-title { margin-bottom: var(--sp-5); }
 </style>

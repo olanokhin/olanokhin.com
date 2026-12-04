@@ -1,43 +1,88 @@
+/* Design tokens for olanokhin.com. The rules for using them are in docs/design-system.md.
+   Pages and components use these variables only: no raw hex, px font sizes or ad-hoc spacing. */
+
+@import "@fontsource/inter/400.css";
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
 @import "@fontsource/inter/700.css";
 @import "@fontsource/inter/800.css";
-@import "@fontsource/syne/400.css";
-@import "@fontsource/syne/500.css";
-@import "@fontsource/syne/700.css";
 @import "@fontsource/syne/800.css";
-@import "@fontsource/jetbrains-mono/300.css";
 @import "@fontsource/jetbrains-mono/400.css";
-@import "@fontsource/jetbrains-mono/500.css";
-*, *::before, *::after {
-  box-sizing: border-box;
-}
+
+*, *::before, *::after { box-sizing: border-box; }
 
 :root {
+  /* Color: surfaces and lines */
   --bg: #08090b;
   --surface: #0f1114;
-  --border: rgba(255,255,255,.07);
-  --border2: rgba(255,255,255,.12);
+  --line: rgba(255,255,255,.07);
+  --line-strong: rgba(255,255,255,.13);
+
+  /* Color: text, four tiers from strongest to quietest */
+  --text-strong: #ffffff;   /* headings, numbers */
+  --text: #e4e7eb;          /* emphasis, list items, values */
+  --text-body: #b8bfc9;     /* running text */
+  --text-muted: #868f9d;    /* meta, captions, labels */
+
+  /* Color: accent (brand blue) and call to action (amber) */
   --accent: #4f8cff;
   --accent-rgb: 79,140,255;
-  --accent2: #1b3f7a;
-  --text: #e8eaed;
-  --muted: #5a6070;
-  --muted2: #8892a0;
-  --tag-bg: rgba(var(--accent-rgb), .07);
-  --font-display: 'Syne', sans-serif;
-  --font-heading: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-body: 'JetBrains Mono', monospace;
+  --accent-soft: rgba(var(--accent-rgb), .07);
+  --accent-line: rgba(var(--accent-rgb), .28);
   --cta: #ffb03b;
   --cta-rgb: 255,176,59;
+  --cta-hover: #ffc066;
   --cta-ink: #1a1203;
+
+  /* Type: families */
+  --font-logo: 'Syne', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Type: scale */
+  --fs-label: 11px;     /* mono labels, chips, nav */
+  --fs-sm: 13px;        /* meta, captions, buttons */
+  --fs-base: 15px;      /* running text */
+  --fs-md: 17px;        /* card titles, lead text */
+  --fs-lg: 20px;        /* block titles */
+  --fs-xl: 26px;        /* section headings, metric numbers */
+  --fs-2xl: clamp(1.9rem, 4.4vw, 2.75rem);  /* hero offer */
+  --fs-display: clamp(2.3rem, 6vw, 3.4rem); /* page titles */
+
+  --lh-tight: 1.1;
+  --lh-snug: 1.35;
+  --lh-body: 1.65;
+
+  /* Space: 4px base */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+
+  /* Shape */
+  --r-sm: 6px;      /* buttons, small controls */
+  --r-md: 10px;     /* cards, images, panels */
+  --r-pill: 999px;  /* chips, status, loop nodes */
+
+  /* Depth and motion */
+  --shadow-lift: 0 24px 80px rgba(0,0,0,.32);
+  --shadow-cta: 0 6px 24px rgba(var(--cta-rgb), .25);
+  --t: .2s ease;
+
+  /* Layout */
+  --measure: 62ch;      /* max line length for running text */
+  --container: 780px;
+  --nav-h: 52px;
 }
 
-html {
-  scroll-behavior: smooth;
-  overflow-x: hidden;
-}
-
-body {
-  overflow-x: hidden;
+html { scroll-behavior: smooth; overflow-x: hidden; }
+body { overflow-x: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

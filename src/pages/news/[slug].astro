@@ -67,15 +67,14 @@ const image = post.data.image ? `https://olanokhin.com${post.data.image}` : "htt
 </Base>
 
 <style>
-  .meta { margin-top: 18px; font-size: 11px; color: var(--muted2); line-height: 1.8; }
-  .cover { width: 100%; margin-top: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface); }
-  .lede { margin-top: 28px; padding: 18px 20px; border: 1px solid rgba(var(--accent-rgb), .18); border-radius: 8px; background: var(--tag-bg); font-size: 12px; color: var(--text); line-height: 1.75; }
-  article { margin-top: 38px; font-size: 13px; line-height: 2; color: var(--muted2); }
-  article :global(p + p) { margin-top: 18px; }
-  article :global(strong) { color: var(--text); font-weight: 500; }
-  .sources { margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--border); }
-  .sources-title { font-family: var(--font-heading); font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 10px; }
-  .sources a { display: block; font-size: 11px; color: var(--accent); line-height: 1.7; word-break: break-word; }
-  .back { margin-top: 40px; font-size: 12px; }
-  .back a { color: var(--accent); text-decoration: none; }
+  .meta { margin-top: var(--sp-4); font-size: var(--fs-sm); line-height: 1.7; color: var(--text-muted); }
+  .cover { width: 100%; margin-top: var(--sp-6); border-radius: var(--r-md); border: 1px solid var(--line); background: var(--surface); }
+  .lede { margin-top: var(--sp-6); padding: var(--sp-4) var(--sp-5); border: 1px solid var(--accent-line); border-radius: var(--r-md); background: var(--accent-soft); font-size: var(--fs-md); line-height: 1.6; color: var(--text); }
+  article { margin-top: var(--sp-6); font-size: var(--fs-base); line-height: 1.75; color: var(--text-body); max-width: var(--measure); }
+  article :global(p + p) { margin-top: var(--sp-4); }
+  .sources { margin-top: var(--sp-6); padding-top: var(--sp-5); border-top: 1px solid var(--line); }
+  .sources-title { margin-bottom: var(--sp-2); font-size: var(--fs-base); font-weight: 700; color: var(--text-strong); }
+  .sources a { display: block; font-size: var(--fs-sm); line-height: 1.7; word-break: break-word; }
+  .back { margin-top: var(--sp-7); font-size: var(--fs-sm); }
+  .back a { text-decoration: none; }
 </style>

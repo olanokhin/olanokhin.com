@@ -19,7 +19,7 @@ const posts = (await getCollection("news", ({ data }) => data.status === "publis
     <h1 class="page-title">AI signal, filtered by hand</h1>
     <p class="page-lead">AI and technology updates that are worth attention, rewritten as signal rather than marketing noise.</p>
     <div class="feed-actions">
-      <a class="btn" href="/rss.xml">RSS feed</a>
+      <a class="btn btn-primary btn-sm" href="/rss.xml">RSS feed</a>
     </div>
     <section class="posts">
       {posts.map((post) => (
@@ -37,18 +37,14 @@ const posts = (await getCollection("news", ({ data }) => data.status === "publis
 </Base>
 
 <style>
-  .feed-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px; border: 1px solid rgba(var(--accent-rgb), .25); border-radius: 6px; color: var(--accent); background: var(--tag-bg); font-size: 11px; text-decoration: none; }
-  .posts { display: grid; gap: 14px; margin-top: 48px; }
-  .post { display: grid; grid-template-columns: 220px 1fr; gap: 18px; padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); text-decoration: none; color: inherit; transition: border-color .2s, background .2s; }
-  .post:hover { border-color: rgba(var(--accent-rgb), .25); background: rgba(var(--accent-rgb), .03); }
-  .cover { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; background: #050607; }
-  .date { font-size: 10px; color: var(--accent); margin-bottom: 8px; letter-spacing: .08em; text-transform: uppercase; }
-  .post-title { font-family: var(--font-heading); font-size: 18px; line-height: 1.2; font-weight: 700; color: #fff; margin-bottom: 10px; }
-  .summary { font-size: 11px; color: var(--muted2); line-height: 1.75; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-  .tag { font-size: 10px; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(var(--accent-rgb), .2); color: var(--accent); background: var(--tag-bg); }
-  @media (max-width: 700px) {
-    .post { grid-template-columns: 1fr; }
-  }
+  .feed-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); }
+  .posts { display: grid; gap: var(--sp-3); margin-top: var(--sp-7); }
+  .post { display: grid; grid-template-columns: 220px 1fr; gap: var(--sp-4); padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); text-decoration: none; color: inherit; transition: border-color var(--t), background var(--t); }
+  .post:hover { border-color: var(--accent-line); background: rgba(var(--accent-rgb), .03); }
+  .cover { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-sm); background: var(--bg); }
+  .date { margin-bottom: var(--sp-2); font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+  .post-title { margin-bottom: var(--sp-2); font-size: var(--fs-md); font-weight: 700; line-height: var(--lh-snug); color: var(--text-strong); }
+  .summary { font-size: var(--fs-base); line-height: var(--lh-body); color: var(--text-body); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-3); }
+  @media (max-width: 700px) { .post { grid-template-columns: 1fr; } }
 </style>

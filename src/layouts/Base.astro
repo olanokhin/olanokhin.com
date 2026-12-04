@@ -13,13 +13,15 @@ interface Props {
   imageWidth?: number;
   imageHeight?: number;
   jsonld?: Record<string, unknown> | Record<string, unknown>[];
+  bodyClass?: string;
 }
 
-const { title, description, path, active = "", noindex = false, ogType = "website", image, imageWidth = 1536, imageHeight = 1024, jsonld } = Astro.props;
+const { title, description, path, active = "", noindex = false, ogType = "website", image, imageWidth = 1536, imageHeight = 1024, jsonld, bodyClass } = Astro.props;
 const canonical = `https://olanokhin.com${path}`;
 const ogImage = image ?? "https://olanokhin.com/img/social-media-card.jpg";
 const links = [
   { href: "/#services", label: "Services", key: "services" },
+  { href: "/how-i-work", label: "How I Work", key: "how" },
   { href: "/career", label: "Career", key: "career" },
   { href: "/about", label: "About", key: "about" },
   { href: "/projects", label: "Projects", key: "projects" }
@@ -62,7 +64,7 @@ const links = [
   <slot name="head" />
 
 </head>
-<body>
+<body class={bodyClass}>
 
 <nav>
   <a href="/" class="nav-logo">Alex <span>Anokhin</span></a>

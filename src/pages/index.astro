@@ -50,7 +50,7 @@ const cases = [
     title: "Document intelligence platform",
     problem: "Project knowledge scattered across thousands of mixed documents; managers searched by hand.",
     solution: "OCR and layout extraction, content-based document identification, hybrid retrieval, fact extraction with page citations, deployed on Azure EU.",
-    result: "+30% answer quality vs. the production system, +16% retrieval accuracy"
+    result: "+30 pp answer quality and +16 pp retrieval accuracy over a standard hybrid-RAG baseline"
   },
   {
     tag: "Enterprise · Exyte",
@@ -76,12 +76,12 @@ const cases = [
 ];
 
 const principles = [
-  ["Agent-written code is legacy by default", "Every decision goes into an Architecture Decision Record linked to its commits, so anyone can see why the system is built the way it is."],
-  ["Evaluation-driven development", "The dataset comes before the code. Accuracy is measured after every change, not judged by a demo."],
-  ["Decisions from experiments", "A hypothesis, a grid of candidate configurations, and the next step built on the measured winner."],
-  ["Cross-provider review", "Two coding agents from different providers critique each other's plans and code. I review every diff."],
-  ["Security and cost by default", "OWASP-based review of every solution and AI spend tracked per run from the first milestone."],
-  ["Data and the problem first", "AI where it earns its place, plain code where it is enough. The method picks the stack."]
+  ["Turn the business problem into a plan", "Requirements, user stories with acceptance criteria and an execution plan, written with the people who own the problem."],
+  ["Record every architecture decision in the repo", "Each decision is an ADR linked to its commits, so the client's team can take the system over."],
+  ["Decide by experiment", "Every design choice is tested on a grid of candidates; the measured winner and its evidence go into the ADR."],
+  ["Cross-check code with two providers", "Codex and Claude Code review each other's plans and code independently, and I resolve every point where they disagree."],
+  ["Measure every change against the previous version", "Evaluation-driven development: each milestone is accepted against its criteria on a test set built from real questions."],
+  ["Build in security and cost from the start", "An OWASP-based review of every solution, client data kept in the required region and AI spend tracked per run."]
 ];
 
 const terms = [
@@ -190,11 +190,11 @@ const jsonld = [
 
     <div class="metrics">
       <div class="metric">
-        <div class="metric-num">+30%</div>
-        <div class="metric-label">Answer quality<br>vs. production system</div>
+        <div class="metric-num">+30 pp</div>
+        <div class="metric-label">Answer quality over a<br>hybrid-RAG baseline</div>
       </div>
       <div class="metric">
-        <div class="metric-num">+16%</div>
+        <div class="metric-num">+16 pp</div>
         <div class="metric-label">Document retrieval<br>accuracy</div>
       </div>
       <div class="metric">
@@ -248,6 +248,7 @@ const jsonld = [
       ))}
     </div>
     <div class="contact-row">
+      <a href="/how-i-work" class="btn btn-primary">Read the full method →</a>
       <a href="https://drive.google.com/file/d/1Yg-OM82uO1DXLnS3fyM98ZHl4jFn35Kq/view" target="_blank" rel="noopener" class="btn">One-page overview (PDF) ↗</a>
     </div>
   </section>

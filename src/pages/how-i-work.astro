@@ -1,0 +1,236 @@
+---
+import Base from "../layouts/Base.astro";
+import Loop from "../components/Loop.astro";
+
+const BOOK = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3IPrYcUjKBHCkS-Dj-KTmVVTPK_QhE2pOXmJfB1GQrScUoxR9_awmwE2umfU_7bZAybO5fU6g9";
+const PDF = "https://drive.google.com/file/d/1Yg-OM82uO1DXLnS3fyM98ZHl4jFn35Kq/view";
+
+type Stage = { num: string; title: string; when: string; loop?: { nodes: [string, string, string, string]; note?: string; center: string }; text: string; get: string[]; key?: string };
+
+const stages: Stage[] = [
+  {
+    num: "1",
+    title: "Discover",
+    when: "until the plan is agreed",
+    loop: { nodes: ["Interview", "Data", "Decompose", "Plan"], note: "into stories", center: "with the people who own the problem" },
+    text: "I work directly with the people who own the problem, stress-test their ideas and steer requests that existing software already covers away from custom builds.",
+    get: ["A problem worth solving, checked on real data", "AI where it earns its place, plain code where it is enough"]
+  },
+  {
+    num: "2",
+    title: "Specify",
+    when: "before the first line of code",
+    text: "A test set built from the stakeholders' real questions, with edge cases and \"no good answer\" cases, comes first on a new project.",
+    get: ["Business, functional and non-functional requirements", "User stories with acceptance criteria", "Epics, tasks and an execution plan"],
+    key: "Evaluation data first"
+  },
+  {
+    num: "3",
+    title: "Build, per milestone",
+    when: "at every design choice",
+    loop: { nodes: ["Hypothesis", "Experiments", "Measure", "Winner + ADR"], note: "quality and cost", center: "two coding agents, reviewing each other" },
+    text: "Every design choice starts as a hypothesis tested on a grid of candidates. The measured winner goes into the build, and its evidence into an Architecture Decision Record.",
+    get: ["Results on the test set at every milestone", "An ADR for every decision, linked to its commits"]
+  },
+  {
+    num: "4",
+    title: "Deliver",
+    when: "milestone by milestone",
+    text: "Each milestone is accepted against its criteria. The system ships deployed and monitored, and the decision trail lets your team, or their coding agent, take it over.",
+    get: ["Accepted against the criteria", "Security review before release", "Deployed and monitored", "Handover with the decision trail"]
+  }
+];
+
+type Principle = { icon: string; title: string; lead: string; detail: string; proof?: { tag: string; text: string } };
+
+const principles: Principle[] = [
+  {
+    icon: "plan",
+    title: "Turn the business problem into a plan",
+    lead: "Interview the people who own it, write business, functional and non-functional requirements, then user stories with acceptance criteria, grouped into epics, tasks and an execution plan.",
+    detail: "AI where it earns its place, plain code where it is enough.",
+    proof: { tag: "Exyte", text: "four AI solutions in 3–5-week cycles, two of them taken into daily use right away." }
+  },
+  {
+    icon: "adr",
+    title: "Record every architecture decision in the repo",
+    lead: "Treat agent-written code as legacy from day one: each decision is an ADR linked to its commits, so any engineer can take the system over.",
+    detail: "Its reasoning is gone once the session ends. So each Architecture Decision Record keeps the options, parameters and results, and any engineer, or their coding agent, can pick up where the last decision left off."
+  },
+  {
+    icon: "exp",
+    title: "Decide by experiment",
+    lead: "Every design choice starts as a hypothesis tested on a grid of candidates; build on the measured winner and record the evidence in the ADR.",
+    detail: "From retrieval settings to extraction models and thresholds, nothing is chosen by taste or by a demo.",
+    proof: { tag: "Client platform", text: "+30 pp answer quality and +16 pp retrieval accuracy over a standard hybrid-RAG baseline." }
+  },
+  {
+    icon: "swap",
+    title: "Cross-check code with two providers",
+    lead: "Codex and Claude Code review each other's plans and code independently, and I resolve every point where they disagree.",
+    detail: "In planning Codex proposes and Claude Code critiques; in implementation they swap. Tests and CI are the guardrail.",
+    proof: { tag: "CPAR", text: "beat a single-model baseline on 15/15 criteria in a blind A/B." }
+  },
+  {
+    icon: "target",
+    title: "Measure every change against the previous version",
+    lead: "Evaluation-driven development: accuracy on a test set built from the stakeholders' real questions; each milestone is accepted against its criteria.",
+    detail: "The test set includes edge cases and \"no good answer\" cases. It comes first on a new project, grows with new cases at every milestone, and each milestone ships with its results.",
+    proof: { tag: "Client platform", text: "Milestone 1 signed off at a live demo, measured on 21 stakeholder questions." }
+  },
+  {
+    icon: "shield",
+    title: "Build in security and cost from the start",
+    lead: "An OWASP-based review of every solution and AI spend tracked per run, so data, budget and attack surface stay under control.",
+    detail: "Least-privilege access keeps a mistake small, client data stays in the required region, and tokens are converted to money the client sees from the first milestone.",
+    proof: { tag: "Exyte", text: "LLM input cut ~8× (1M → ~115k rows) with deterministic filtering, caching and a glossary." }
+  }
+];
+
+const icons: Record<string, string> = {
+  plan: '<path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 17 2 2 4-4"/>',
+  adr: '<circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10M18 11c0 4-6 3-12 6"/>',
+  exp: '<path d="M9 3h6M10 3v6l-5 10a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5-10V3"/><path d="M7.5 15h9"/>',
+  swap: '<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  shield: '<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z"/><path d="m9 12 2 2 4-4"/>'
+};
+
+const tools = [
+  {
+    name: "CPAR Framework",
+    desc: "Sets which model takes which role, with the benchmarks behind each choice. Beat a single-model baseline on 15 of 15 criteria in a blind A/B test.",
+    links: [
+      { label: "GitHub ↗", href: "https://github.com/olanokhin/cpar-framework" },
+      { label: "Hugging Face ↗", href: "https://huggingface.co/spaces/olanokhin/cpar-framework" }
+    ]
+  },
+  {
+    name: "Agent Security Skill",
+    desc: "Runs the OWASP review inside the coding agents' own work, across 33 categories: the official OWASP Top 10 for LLM Applications (2025) and for Agentic Applications (2026), plus 13 applied checks for RAG, MCP, tool and orchestration code. Reproducible adversarial evaluation of recall, false positives and injection resistance.",
+    links: [{ label: "GitHub ↗", href: "https://github.com/olanokhin/agent-security-skill" }]
+  }
+];
+
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: "How I Work",
+  url: "https://olanokhin.com/how-i-work",
+  description: "Alex Anokhin's method for AI-assisted software development, from business problem to production-ready AI.",
+  author: { "@id": "https://olanokhin.com/#person" },
+  about: ["AI-assisted software development", "Evaluation-driven development", "Architecture Decision Records", "AI security (OWASP)"]
+};
+---
+<Base
+  title="How I Work | AI-assisted software development, from business problem to production"
+  description="Alex Anokhin's AI SDLC: discovery with the people who own the problem, evaluation data first, decisions by experiment, ADRs, two coding agents reviewing each other, OWASP security and cost per run."
+  path="/how-i-work"
+  active="how"
+  image="https://olanokhin.com/img/how-i-work-card.png"
+  imageWidth={1200}
+  imageHeight={630}
+  jsonld={jsonld}
+>
+  <header class="hero">
+    <p class="eyebrow">// how i work</p>
+    <h1 class="page-title">How I work</h1>
+    <p class="hiw-sub">From business problem to production-ready AI</p>
+    <p class="hiw-claim">My own method, built on research and validated on real projects.</p>
+    <p class="page-lead">
+      The research is public in my open-source tools: CPAR sets which model takes which role, and Agent Security
+      Skill runs the OWASP review inside the coding agents' own work. In practice, I use the method on every
+      project, from enterprise AI at Exyte to a client knowledge platform.
+    </p>
+    <div class="contact-row">
+      <a href={BOOK} target="_blank" rel="noopener" class="btn btn-cta">Book a call</a>
+      <a href={PDF} target="_blank" rel="noopener" class="btn">One-page overview (PDF) ↗</a>
+    </div>
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-num">15/15</div>
+        <div class="metric-label">Criteria won by two-provider<br>review in a blind A/B</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">+30 pp</div>
+        <div class="metric-label">Answer quality over a<br>hybrid-RAG baseline</div>
+      </div>
+      <div class="metric">
+        <div class="metric-num">33</div>
+        <div class="metric-label">OWASP-based security review<br>categories for AI code</div>
+      </div>
+    </div>
+  </header>
+
+  <section id="lifecycle">
+    <p class="section-label">// from problem to production</p>
+    <ol class="flow">
+      {stages.map((st) => (
+        <li class={`flow-step${st.loop ? " has-loop" : ""}`}>
+          <span class="flow-num" aria-hidden="true">{st.num}</span>
+          <div class="flow-main">
+            <h2 class="flow-title">{st.title} <span>{st.when}</span></h2>
+            <div class="flow-body">
+              {st.loop && <Loop nodes={st.loop.nodes} note={st.loop.note} center={st.loop.center} />}
+              <div class="flow-text">
+                <p>{st.text}</p>
+                <p class="flow-get-k">You get</p>
+                <ul class="list-check">
+                  {st.get.map((g) => <li>{g}</li>)}
+                  {st.key && <li class="is-key">{st.key}</li>}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="principles">
+    <p class="section-label">// principles</p>
+    <div class="pr-rows">
+      {principles.map((p, i) => (
+        <article class="pr-row" id={`p${i + 1}`}>
+          <h2 class="pr-title">
+            <svg class="pr-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[p.icon]} />
+            {p.title}
+          </h2>
+          <div class="pr-body">
+            <p class="pr-lead">{p.lead}</p>
+            <p class="pr-detail">{p.detail}</p>
+            {p.proof && <p class="pr-proof"><span>{p.proof.tag}</span>{p.proof.text}</p>}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section id="open-source">
+    <p class="section-label">// open source behind the method</p>
+    <div class="research-grid">
+      {tools.map((t) => (
+        <div class="r-card">
+          <div>
+            <div class="r-card-name">{t.name}</div>
+            <div class="r-card-desc">{t.desc}</div>
+          </div>
+          <div class="r-links">
+            {t.links.map((l) => <a href={l.href} target="_blank" rel="noopener" class="r-card-tag">{l.label}</a>)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="cta-box">
+      <h2>See it on a real project</h2>
+      <p>Happy to walk you through how this works on a real project. In a 30-minute call we look at your problem, your data and what a first milestone could look like.</p>
+      <div class="contact-row">
+        <a href={BOOK} target="_blank" rel="noopener" class="btn btn-cta">Book a call</a>
+        <a href="mailto:olanokhin@gmail.com" class="btn">olanokhin@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</Base>

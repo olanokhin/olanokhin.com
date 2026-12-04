@@ -1,0 +1,33 @@
+---
+// A four-step loop drawn as a rounded track: nodes run clockwise from the top left,
+// the last node is the loop's result. A small dot travels the track (off with reduced motion).
+interface Props {
+  nodes: [string, string, string, string];
+  note?: string;
+  center: string;
+}
+const { nodes, note, center } = Astro.props;
+const track = "M60 34 H300 A30 30 0 0 1 330 64 V136 A30 30 0 0 1 300 166 H60 A30 30 0 0 1 30 136 V64 A30 30 0 0 1 60 34 Z";
+const pos = ["tl", "tr", "br", "bl"];
+---
+<figure class="loop" aria-label={`A repeating loop: ${nodes.join(", then ")}, then back to ${nodes[0]}.`}>
+  <svg class="loop-track" viewBox="0 0 360 210" aria-hidden="true">
+    <path d={track} />
+    <g class="loop-chev">
+      <path d="M176 29 L182 34 L176 39" />
+      <path d="M325 96 L330 102 L335 96" />
+      <path d="M184 161 L178 166 L184 171" />
+      <path d="M25 104 L30 98 L35 104" />
+    </g>
+    <circle class="loop-dot" r="3.5">
+      <animateMotion dur="9s" repeatCount="indefinite" path={track} />
+    </circle>
+  </svg>
+  {nodes.map((n, i) => (
+    <span class={`loop-node loop-${pos[i]}${i === 3 ? " is-result" : ""}`}>
+      {n}
+      {i === 2 && note && <small>{note}</small>}
+    </span>
+  ))}
+  <figcaption class="loop-center">{center}</figcaption>
+</figure>

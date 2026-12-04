@@ -17,6 +17,7 @@ export async function GET() {
   const posts = await getCollection("news", ({ data }) => data.status === "published");
   const staticPages = [
     urlEntry("/", undefined, "1.0"),
+    urlEntry("/how-i-work", undefined, "0.9"),
     urlEntry("/career", undefined, "0.9"),
     urlEntry("/about", undefined, "0.6"),
     urlEntry("/projects", undefined, "0.8"),

@@ -40,7 +40,7 @@ const posts = (await getCollection("news", ({ data }) => data.status === "publis
   .feed-actions { display: flex; flex-wrap: wrap; gap: var(--sp-3); margin-top: var(--sp-6); }
   .posts { display: grid; gap: var(--sp-3); margin-top: var(--sp-7); }
   .post { display: grid; grid-template-columns: 220px 1fr; gap: var(--sp-4); padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); text-decoration: none; color: inherit; transition: border-color var(--t), background var(--t); }
-  .post:hover { border-color: var(--accent-line); background: rgba(var(--accent-rgb), .03); }
+  .post:hover { border-color: var(--accent-line); background: var(--surface-tint); }
   .cover { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--r-sm); background: var(--bg); }
   .date { margin-bottom: var(--sp-2); font-family: var(--font-mono); font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
   .post-title { margin-bottom: var(--sp-2); font-size: var(--fs-md); font-weight: 700; line-height: var(--lh-snug); color: var(--text-strong); }

@@ -11,24 +11,33 @@ pixel font sizes, inline styles or one-off spacing.
 2. **Inter for reading, mono for labelling.** Every sentence a visitor reads is set in Inter.
    JetBrains Mono is only for short labels: the `// section` line, chips, nav, dates.
 3. **Two colours, two jobs.** Blue is the brand and the structure; amber is the action.
-4. **Hierarchy by size steps, not by bold alone.** A title is at least one step above its text.
+4. **Neutrals stay neutral.** Background, surfaces and text greys have no hue. The blue
+   context tints them in the eye (simultaneous contrast, after Itten), so tinting them in
+   code would double the effect and muddy the pair.
+5. **Surfaces are opaque.** Any fill behind text, including hover, open and highlighted
+   states, is a solid colour: tints are the accent mixed into `--surface`, never a
+   transparent overlay that lets the background grid show through.
+6. **Hierarchy by size steps, not by bold alone.** A title is at least one step above its text.
 
 ## Colour
 
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#08090b` | page background |
-| `--surface` | `#0f1114` | cards, metrics, buttons |
+| `--bg` | `#09090a` | page background |
+| `--surface` | `#111112` | cards, metrics, buttons |
+| `--surface-tint` | blue 4% in surface | hover and open cards, `.cta-box`, loop fill |
 | `--line` | white 7% | card borders, dividers, background grid |
 | `--line-strong` | white 13% | button borders, row dividers, photos |
-| `--text-strong` | `#ffffff` | headings, numbers |
-| `--text` | `#e4e7eb` | emphasis, list items, values |
-| `--text-body` | `#b8bfc9` | running text |
-| `--text-muted` | `#868f9d` | meta, captions, labels |
+| `--text-strong` | `#f2f2f2` | headings |
+| `--text` | `#e6e6e6` | emphasis, list items, values |
+| `--text-body` | `#bdbdbd` | running text |
+| `--text-muted` | `#8c8c8c` | meta, captions, labels |
 | `--accent` | `#4f8cff` | brand blue: links, numbers, labels, focus, active nav |
-| `--accent-soft` / `--accent-line` | blue 7% / 28% | chip and primary-button fill and border |
+| `--accent-soft` / `--accent-strong` | blue 8% / 13% in surface | chip and primary-button fill, its hover |
+| `--accent-line` | blue 28% | tinted borders |
 | `--cta` | `#ffb03b` | amber: the call to action and key items |
 | `--cta-ink` | `#1a1203` | text on amber |
+| `--cta-soft` | amber 7% in surface | `.chip-cta` fill |
 
 **Blue and amber are complementary** (hues about 219° and 36°, roughly 180° apart), so
 amber stands out on a blue page. Keep it that way:
@@ -38,7 +47,8 @@ amber stands out on a blue page. Keep it that way:
   and key deliverables only;
 - everything else that needs colour is blue.
 
-All text tokens pass WCAG AA on `--bg` (`--text-muted` about 6:1).
+All text tokens pass WCAG AA on `--bg`: `--text-strong` 17.8:1, `--text-body` 10.6:1,
+`--text-muted` 5.9:1, accent 6.2:1.
 
 ## Type
 
@@ -116,3 +126,5 @@ markup should use the component classes above.
 | Use amber for the one main action | Use amber for decoration or a second button |
 | Use `--sp-*` for every margin, padding and gap | Use one-off values like 9px or 22px |
 | Add a token when a value is truly new | Write a hex value or `style=""` in a page |
+| Mix a tint into `--surface` with `color-mix` | Use a transparent `rgba()` fill behind text |
+| Keep greys hue-free | Tint the background or text greys blue or warm |

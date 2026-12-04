@@ -13,26 +13,32 @@
 
 :root {
   /* Color: surfaces and lines */
-  --bg: #08090b;
-  --surface: #0f1114;
+  --bg: #09090a;
+  --surface: #111112;
   --line: rgba(255,255,255,.07);
   --line-strong: rgba(255,255,255,.13);
 
-  /* Color: text, four tiers from strongest to quietest */
-  --text-strong: #ffffff;   /* headings, numbers */
-  --text: #e4e7eb;          /* emphasis, list items, values */
-  --text-body: #b8bfc9;     /* running text */
-  --text-muted: #868f9d;    /* meta, captions, labels */
+  /* Color: text, four tiers from strongest to quietest. All neutral: colour comes only from
+     the accent and the CTA, and the eye tints the neutrals by simultaneous contrast. */
+  --text-strong: #f2f2f2;   /* headings */
+  --text: #e6e6e6;          /* emphasis, list items, values */
+  --text-body: #bdbdbd;     /* running text */
+  --text-muted: #8c8c8c;    /* meta, captions, labels */
 
   /* Color: accent (brand blue) and call to action (amber) */
   --accent: #4f8cff;
   --accent-rgb: 79,140,255;
-  --accent-soft: rgba(var(--accent-rgb), .07);
   --accent-line: rgba(var(--accent-rgb), .28);
+  /* Tinted fills are opaque: the accent mixed into the surface, so the background grid
+     never shows through text on hover, open or highlighted states. */
+  --surface-tint: color-mix(in srgb, var(--accent) 4%, var(--surface));   /* hover, open, highlight */
+  --accent-soft: color-mix(in srgb, var(--accent) 8%, var(--surface));    /* chips, primary button */
+  --accent-strong: color-mix(in srgb, var(--accent) 13%, var(--surface)); /* primary button hover */
   --cta: #ffb03b;
   --cta-rgb: 255,176,59;
   --cta-hover: #ffc066;
   --cta-ink: #1a1203;
+  --cta-soft: color-mix(in srgb, var(--cta) 7%, var(--surface));
 
   /* Type: families */
   --font-logo: 'Syne', sans-serif;

@@ -12,14 +12,14 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 :root {
-  /* Color: surfaces and lines */
-  --bg: #09090a;
-  --surface: #111112;
+  /* Color: surfaces and lines. Background and cards are cooled slightly toward the
+     accent's hue (about 220°) so the page reads calm and solid, not warm. */
+  --bg: #08090c;
+  --surface: #101216;
   --line: rgba(255,255,255,.07);
   --line-strong: rgba(255,255,255,.13);
 
-  /* Color: text, four tiers from strongest to quietest. All neutral: colour comes only from
-     the accent and the CTA, and the eye tints the neutrals by simultaneous contrast. */
+  /* Color: text, four tiers from strongest to quietest. All neutral grey, no hue. */
   --text-strong: #f2f2f2;   /* headings */
   --text: #e6e6e6;          /* emphasis, list items, values */
   --text-body: #bdbdbd;     /* running text */

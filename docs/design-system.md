@@ -11,9 +11,9 @@ pixel font sizes, inline styles or one-off spacing.
 2. **Inter for reading, mono for labelling.** Every sentence a visitor reads is set in Inter.
    JetBrains Mono is only for short labels: the `// section` line, chips, nav, dates.
 3. **Two colours, two jobs.** Blue is the brand and the structure; amber is the action.
-4. **Neutrals stay neutral.** Background, surfaces and text greys have no hue. The blue
-   context tints them in the eye (simultaneous contrast, after Itten), so tinting them in
-   code would double the effect and muddy the pair.
+4. **Cool ground, neutral text.** The background and cards are cooled slightly toward the
+   accent's hue (about 220°, low saturation), so the page reads calm and solid rather than
+   warm. Text greys have no hue at all.
 5. **Surfaces are opaque.** Any fill behind text, including hover, open and highlighted
    states, is a solid colour: tints are the accent mixed into `--surface`, never a
    transparent overlay that lets the background grid show through.
@@ -23,8 +23,8 @@ pixel font sizes, inline styles or one-off spacing.
 
 | Token | Value | Use |
 |---|---|---|
-| `--bg` | `#09090a` | page background |
-| `--surface` | `#111112` | cards, metrics, buttons |
+| `--bg` | `#08090c` | page background, cooled toward the accent |
+| `--surface` | `#101216` | cards, metrics, buttons, cooled toward the accent |
 | `--surface-tint` | blue 4% in surface | hover and open cards, `.cta-box`, loop fill |
 | `--line` | white 7% | card borders, dividers, background grid |
 | `--line-strong` | white 13% | button borders, row dividers, photos |
@@ -127,4 +127,4 @@ markup should use the component classes above.
 | Use `--sp-*` for every margin, padding and gap | Use one-off values like 9px or 22px |
 | Add a token when a value is truly new | Write a hex value or `style=""` in a page |
 | Mix a tint into `--surface` with `color-mix` | Use a transparent `rgba()` fill behind text |
-| Keep greys hue-free | Tint the background or text greys blue or warm |
+| Keep text greys hue-free | Tint text greys, or warm the background |

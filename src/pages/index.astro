@@ -1,96 +1,21 @@
 ---
 import Base from "../layouts/Base.astro";
 
-const services = [
-  {
-    title: "RAG & Document AI",
-    desc: "Search, Q&A and data extraction over your documents, or a rescue of a system that answers badly.",
-    points: [
-      "OCR and layout extraction for scans",
-      "Hybrid retrieval with page-level citations",
-      "Evaluation set and measured accuracy"
-    ],
-    meta: "Built in milestones, each with acceptance criteria"
-  },
-  {
-    title: "AI Agents & Integrations",
-    desc: "Agents that work inside your tools and processes, where AI earns its place and plain code is not enough.",
-    points: [
-      "MCP, tool calling, Copilot Studio",
-      "CRM, ERP, SharePoint and API integrations",
-      "Workflow automation with human review"
-    ],
-    meta: "From prototype to production deployment"
-  },
-  {
-    title: "AI Quality & Security Audit",
-    desc: "A fixed-scope review of an existing LLM system, so you know where it fails and what it costs.",
-    points: [
-      "Evaluation set and failure analysis",
-      "OWASP-based security review",
-      "Cost per request and latency check"
-    ],
-    meta: "Fixed price, report with prioritised fixes"
-  },
-  {
-    title: "Discovery & Feasibility",
-    desc: "Before you build: what is worth doing with AI, on your data, and what success looks like.",
-    points: [
-      "Stakeholder interviews and data check",
-      "Feasibility test on real samples",
-      "Requirements, milestones, acceptance criteria"
-    ],
-    meta: "A short engagement with a clear go / no-go"
-  }
-];
+const contactEmail = "olanokhin@gmail.com";
 
 const cases = [
   {
-    tag: "Facilities management · current client",
-    title: "Document intelligence platform",
-    problem: "Project knowledge scattered across thousands of mixed documents; managers searched by hand.",
-    solution: "OCR and layout extraction, content-based document identification, hybrid retrieval, fact extraction with page citations, deployed on Azure EU.",
-    result: "+30 pp answer quality and +16 pp retrieval accuracy over a standard hybrid-RAG baseline"
+    tag: "Wire",
+    title: "From a one-day prototype to an AI note-taking MVP",
+    description: "I built and pitched the prototype, then led the AI implementation alongside product, design, mobile, backend and security.",
+    result: "Cut meeting review time roughly fourfold."
   },
   {
-    tag: "Enterprise · Exyte",
-    title: "Enterprise architecture agent",
-    problem: "Teams requested new software licences without knowing what the company already owned.",
-    solution: "Copilot Studio agent with MCP access to SAP LeanIX, built evaluation-first with a held-out test set and an explicit \"no match\" path.",
-    result: "93% answer quality, 87% context match on held-out questions"
-  },
-  {
-    tag: "Procurement · Exyte",
+    tag: "Exyte",
     title: "Multilingual data enrichment",
-    problem: "A 1M-row procurement dataset in 20+ languages was too large and costly to send through an LLM.",
-    solution: "Deterministic pre-filtering, cross-session caching and a glossary that managers edit themselves, with human-in-the-loop review.",
-    result: "8× less LLM input (1M → ~115k rows)"
-  },
-  {
-    tag: "Secure messaging · Wire",
-    title: "AI meeting notes",
-    problem: "Teams lost time re-watching calls inside a security-first communication platform.",
-    solution: "One-day proof of concept, then an MVP as the only AI engineer across design, mobile, backend and security teams.",
-    result: "~4× faster meeting review"
+    description: "I used deterministic filtering, caching and a glossary procurement managers could maintain to process data in 20+ languages.",
+    result: "Cut rows sent to the model from about 1 million to 115,000."
   }
-];
-
-const principles = [
-  ["Turn the business problem into a plan", "Requirements, user stories with acceptance criteria and an execution plan, written with the people who own the problem."],
-  ["Record every architecture decision in the repo", "Each decision is an ADR linked to its commits, so the client's team can take the system over."],
-  ["Decide by experiment", "Every design choice is tested on a grid of candidates; the measured winner and its evidence go into the ADR."],
-  ["Cross-check code with two providers", "Codex and Claude Code review each other's plans and code independently, and I resolve every point where they disagree."],
-  ["Measure every change against the previous version", "Evaluation-driven development: each milestone is accepted against its criteria on a test set built from real questions."],
-  ["Build in security and cost from the start", "An OWASP-based review of every solution, client data kept in the required region and AI spend tracked per run."]
-];
-
-const terms = [
-  ["Engagement", "Fixed price per milestone or hourly, quoted after a short call"],
-  ["Location", "Remote from Germany. Clients in the EU, UK and worldwide; on-site in Germany by arrangement"],
-  ["Language", "Calls in English; written communication in English or German"],
-  ["Contract", "B2B contract and invoice from Germany; code and IP transfer to you on payment"],
-  ["Data", "GDPR-compliant work, EU hosting where needed, NDA welcome"],
-  ["Start", "Available for new projects"]
 ];
 
 const jsonld = [
@@ -103,7 +28,7 @@ const jsonld = [
     url: "https://olanokhin.com/",
     image: "https://olanokhin.com/img/social-media-card.jpg",
     jobTitle: "Applied AI Engineer",
-    email: "mailto:olanokhin@gmail.com",
+    email: `mailto:${contactEmail}`,
     address: { "@type": "PostalAddress", addressCountry: "DE" },
     knowsAbout: [
       "Retrieval-augmented generation (RAG)",
@@ -119,43 +44,31 @@ const jsonld = [
       "https://github.com/olanokhin",
       "https://huggingface.co/olanokhin"
     ]
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "Alex Anokhin, Applied AI Engineering",
-    url: "https://olanokhin.com/",
-    image: "https://olanokhin.com/img/social-media-card.jpg",
-    founder: { "@id": "https://olanokhin.com/#person" },
-    areaServed: ["DE", "EU", "GB", "US"],
-    availableLanguage: ["en", "de"],
-    serviceType: services.map((s) => s.title),
-    address: { "@type": "PostalAddress", addressCountry: "DE" }
   }
 ];
 ---
 <Base
-  title="Alex Anokhin | Applied AI Engineer for RAG, Document AI and AI Agents"
-  description="Freelance applied AI engineer in Germany. Production RAG, document AI, AI agents and AI quality and security audits, measured with evaluation sets. Book a call."
+  title="Alex Anokhin | Applied AI Engineer"
+  description="Alex Anokhin is an applied AI engineer working on agents, retrieval and document AI. Explore his engineering work, CV and services, or get in touch."
   path="/"
+  active="home"
   jsonld={jsonld}
 >
-  <!-- HERO -->
   <header class="hero">
     <div class="hero-grid">
       <div>
-        <p class="hero-name"><a class="hero-about" href="/about" aria-label="About Alex Anokhin"><img class="hero-avatar" src="/img/portrait.jpg" alt="" width="590" height="738" /><b>Alex Anokhin</b></a><span>· Applied AI Engineer</span></p>
-        <h1 class="hero-offer">Production RAG and AI agents that are <span>measured, secure and maintainable.</span></h1>
+        <p class="hero-name"><img class="hero-avatar" src="/img/portrait.jpg" alt="" width="590" height="738" /><b>Alex Anokhin</b></p>
+        <h1 class="hero-offer">Applied AI Engineer</h1>
         <p class="subtitle">
-          I take AI from a messy business problem to a system your team can trust: document AI, retrieval,
-          agents and integrations, with evaluation and security built in from the first milestone.
+          I work directly with teams to build and deploy AI agents and document systems, from defining the problem to evaluating the system on real data.
         </p>
-        <div class="status">
-          <span class="status-dot"></span>
-          Available for freelance projects · Germany · remote
+        <div class="contact-row">
+          <a href="/career" class="btn btn-primary">Career &amp; CV</a>
+          <a href="/services" class="btn">View services</a>
         </div>
+        <p class="hero-secondary" id="contact"><a href={`mailto:${contactEmail}`} class="hero-email-link">Email me</a></p>
       </div>
-      <a href="/about" class="hero-photo-link" aria-label="About Alex Anokhin"><img
+      <img
         class="hero-photo"
         src="/img/portrait.jpg"
         alt="Alex Anokhin"
@@ -164,111 +77,47 @@ const jsonld = [
         loading="eager"
         decoding="async"
         fetchpriority="high"
-      /></a>
+      />
     </div>
 
-    <div class="contact-row">
-      <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3IPrYcUjKBHCkS-Dj-KTmVVTPK_QhE2pOXmJfB1GQrScUoxR9_awmwE2umfU_7bZAybO5fU6g9" target="_blank" rel="noopener" class="btn btn-cta">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        Book a call
-      </a>
-      <a href="/career" class="btn btn-primary">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-        Career &amp; CV
-      </a>
-      <a href="mailto:olanokhin@gmail.com" class="btn">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-        Email
-      </a>
-      <a href="https://www.linkedin.com/in/olanokhin" target="_blank" rel="noopener" class="btn">
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-        LinkedIn
-      </a>
-    </div>
-
-    <p class="trust">Worked with <b>Exyte</b> · <b>Wire</b> · <b>Campus Founders</b> · an enterprise facilities-management client (NDA)</p>
-
-    <div class="metrics">
-      <div class="metric">
-        <div class="metric-num">+30 pp</div>
-        <div class="metric-label">Answer quality over a<br>hybrid-RAG baseline</div>
-      </div>
-      <div class="metric">
-        <div class="metric-num">+16 pp</div>
-        <div class="metric-label">Document retrieval<br>accuracy</div>
-      </div>
-      <div class="metric">
-        <div class="metric-num">8×</div>
-        <div class="metric-label">LLM input reduction<br>1M → 115k rows</div>
-      </div>
-    </div>
+    <p class="trust">Built AI products at <b>Wire</b> and <b>Exyte</b> · Mentor and technical expert at <b>Campus Founders</b></p>
   </header>
 
-  <!-- SERVICES -->
-  <section id="services">
-    <p class="section-label">// services</p>
-    <div class="grid-4">
-      {services.map((s, i) => (
-        <div class="svc-card">
-          <div class="svc-num">0{i + 1}</div>
-          <div class="svc-title">{s.title}</div>
-          <div class="svc-desc">{s.desc}</div>
-          <ul class="svc-list">{s.points.map((pt) => <li>{pt}</li>)}</ul>
-          <div class="svc-meta">{s.meta}</div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- CASES -->
-  <section id="cases">
-    <p class="section-label">// selected work</p>
-    <div class="grid-4">
-      {cases.map((c) => (
-        <div class="case-card">
-          <span class="case-tag">{c.tag}</span>
-          <div class="case-title">{c.title}</div>
-          <div class="case-row"><b>Problem.</b> {c.problem}</div>
-          <div class="case-row"><b>Solution.</b> {c.solution}</div>
-          <div class="case-result">→ {c.result}</div>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <!-- HOW I WORK -->
-  <section id="how-i-work">
-    <p class="section-label">// how i work</p>
-    <div class="mode-grid">
-      {principles.map(([t, d]) => (
-        <div class="mode-card">
-          <div class="mode-title">{t}</div>
-          <div class="mode-desc">{d}</div>
-        </div>
-      ))}
+  <section id="services" aria-labelledby="services-title">
+    <h2 class="h-block home-section-title" id="services-title">Consulting &amp; implementation</h2>
+    <div class="prose">
+      <p>I offer paid expert sessions, AI setup, technical reviews and implementation for founders and small teams.</p>
     </div>
     <div class="contact-row">
-      <a href="/how-i-work" class="btn btn-primary">Read the full method →</a>
+      <a href="/services" class="btn">Services and prices</a>
+    </div>
+  </section>
+
+  <section id="how-i-work" aria-labelledby="how-title">
+    <h2 class="h-block home-section-title" id="how-title">How I Work</h2>
+    <p class="prose">I agree on what success looks like with the people who own the problem, then test design choices with real data. I record what worked and why in the repo so the team can take over.</p>
+    <div class="contact-row">
+      <a href="/how-i-work" class="btn">Read the full method</a>
       <a href="https://drive.google.com/file/d/1Yg-OM82uO1DXLnS3fyM98ZHl4jFn35Kq/view" target="_blank" rel="noopener" class="btn">One-page overview (PDF) ↗</a>
     </div>
   </section>
 
-  <!-- TERMS -->
-  <section id="terms">
-    <p class="section-label">// how we work together</p>
-    <div class="terms-grid">
-      {terms.map(([k, v]) => (
-        <div class="term">
-          <div class="term-k">{k}</div>
-          <div class="term-v">{v}</div>
-        </div>
+  <section id="cases" aria-labelledby="cases-title">
+    <h2 class="h-block home-section-title" id="cases-title">Selected work</h2>
+    <div class="grid-2">
+      {cases.map((c) => (
+        <article class="case-card">
+          <span class="case-tag">{c.tag}</span>
+          <h3 class="case-title">{c.title}</h3>
+          <p class="case-row">{c.description}</p>
+          <p class="case-result">{c.result}</p>
+        </article>
       ))}
     </div>
   </section>
 
-  <!-- REFERENCES -->
-  <section id="references">
-    <p class="section-label">// references</p>
+  <section id="references" aria-labelledby="references-title">
+    <h2 class="h-block home-section-title" id="references-title">References</h2>
     <div class="research-grid">
       <a href="https://drive.google.com/file/d/12dAlOwA8fWtJtyjrvQVW0wSvhhiG0YI2/view" target="_blank" rel="noopener" class="r-card">
         <div>
@@ -287,15 +136,4 @@ const jsonld = [
     </div>
   </section>
 
-  <!-- CTA -->
-  <section id="contact">
-    <div class="cta-box">
-      <h2>Have an AI problem worth solving?</h2>
-      <p>Tell me what you are trying to do and what data you have. In a 30-minute call we find out whether AI fits and what a first milestone would look like.</p>
-      <div class="contact-row">
-        <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3IPrYcUjKBHCkS-Dj-KTmVVTPK_QhE2pOXmJfB1GQrScUoxR9_awmwE2umfU_7bZAybO5fU6g9" target="_blank" rel="noopener" class="btn btn-cta">Book a call</a>
-        <a href="mailto:olanokhin@gmail.com" class="btn">olanokhin@gmail.com</a>
-      </div>
-    </div>
-  </section>
 </Base>

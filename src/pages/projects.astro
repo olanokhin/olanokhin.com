@@ -6,189 +6,121 @@ const description = "Open source AI projects and research by Alex Anokhin: a Qwe
 const projects = [
   {
     name: "micro-qwen3",
-    href: "https://github.com/olanokhin/micro-qwen3-esp32",
-    summary: "A 1M-parameter Qwen3-architecture model trained from scratch, running on an ESP32-S3.",
-    desc: "A 1.06M-parameter language model with the Qwen3 architecture, trained from scratch in MLX: own BPE tokenizer, pretraining, quantisation-aware instruction tuning and constrained FSM decoding, with logit parity against Qwen3 in mlx-lm. The same C inference core runs standalone on an ESP32-S3 microcontroller at 70+ tokens per second over Wi-Fi, using the chip's PIE vector instructions. Design choices were settled by grid experiments repeated across several seeds, so a result is not luck. The repository holds the firmware, inference core, training code and logs.",
-    tag: "Small Models",
-    meta: "C · Python · MLX · Apache-2.0 · release v1.2.2",
-    links: [
-      { label: "HF Weights", href: "https://huggingface.co/olanokhin/micro-qwen3", kind: "hf" }
-    ]
+    repo: "https://github.com/olanokhin/micro-qwen3-esp32",
+    category: "Small models",
+    description: "I trained a 1.06M-parameter model from scratch using the Qwen3 architecture. Its C inference core runs offline on an ESP32-S3 at 70+ tokens per second. The repository includes the training code, tokenizer, firmware and experiment logs.",
+    stack: "C · Python · MLX",
+    links: [{ label: "Model weights", href: "https://huggingface.co/olanokhin/micro-qwen3" }]
   },
   {
     name: "TensorLupa",
-    href: "https://github.com/olanokhin/tensorlupa",
-    summary: "A magnifying glass for neural networks, running a real model in the browser.",
-    desc: "Zero-dependency C/WebAssembly studio that runs micro-qwen3 directly in the browser and shows what the model does at every step: the candidate tokens it weighs, the one it picks, and where each attention head and layer looks. Built to make model behaviour visible instead of abstract, for debugging and for teaching how transformers work.",
-    tag: "Interpretability",
-    meta: "C · WebAssembly · JavaScript · Apache-2.0 · live studio",
-    links: [
-      { label: "Live Studio", href: "https://tensorlupa.com", kind: "web" }
-    ]
+    repo: "https://github.com/olanokhin/tensorlupa",
+    category: "Interpretability",
+    description: "I built a browser studio that runs micro-qwen3 locally and shows its token candidates and attention patterns at every layer. It runs in WebAssembly and is designed for teaching and debugging transformers.",
+    stack: "C · WebAssembly · JavaScript",
+    links: [{ label: "Live demo", href: "https://tensorlupa.com" }]
   },
   {
-    name: "agent-security-skill",
-    href: "https://github.com/olanokhin/agent-security-skill",
-    summary: "OWASP-aligned AI security review skill for coding agents.",
-    desc: "Native skills for Claude Code and Codex, plus instruction files for Cursor, Copilot and Windsurf, that let coding agents run an AI security review during code generation, edits and pull-request review. Reviews 33 categories: the OWASP Top 10 for LLM Applications 2025, the OWASP Top 10 for Agentic Applications 2026, and 13 applied checks for RAG, MCP, tools, memory, permissions and approval flows. Ships with a reproducible adversarial evaluation of recall, false positives and prompt-injection resistance.",
-    tag: "AI Security",
-    meta: "Python · MIT · 33 risk checks · 5 agent surfaces",
+    name: "Agent Security Skill",
+    repo: "https://github.com/olanokhin/agent-security-skill",
+    category: "AI security",
+    description: "A skill for coding agents to review their own changes against 20 OWASP AI risk categories and 13 applied checks for RAG, MCP and tool use. The repository includes a reproducible evaluation of recall, false positives and prompt-injection resistance.",
+    stack: "Python · Codex · Claude Code",
     links: []
   },
   {
-    name: "openresearch-mcp",
-    href: "https://github.com/olanokhin/openresearch-mcp",
-    summary: "Zero-auth, security-hardened research MCP server for AI agents.",
-    desc: "API-key-free research MCP server with 22 read-only tools across the web, academic papers and PDFs, GitHub, news, weather, macro and finance data, SEC filings, biomedical sources, Bluesky and YouTube. Runs over stdio for desktop clients and HTTP for agent stacks, with SSRF and prompt-injection defences, CI on Python 3.11 to 3.13 and OIDC publishing to PyPI. Listed in the official MCP Registry.",
-    tag: "MCP Research",
-    meta: "Python · Apache-2.0 · v0.2.1 · 22 tools · stdio + HTTP",
+    name: "OpenResearch MCP",
+    repo: "https://github.com/olanokhin/openresearch-mcp",
+    category: "Research tools",
+    description: "An MCP server with 22 read-only research tools for the web, academic papers, GitHub and more. It works without API keys over stdio or HTTP and includes SSRF and prompt-injection defences.",
+    stack: "Python · MCP",
     links: [
-      { label: "PyPI", href: "https://pypi.org/project/openresearch-mcp/", kind: "pypi" },
-      { label: "MCP Registry", href: "https://registry.modelcontextprotocol.io/", kind: "web" }
+      { label: "PyPI", href: "https://pypi.org/project/openresearch-mcp/" },
+      { label: "MCP Registry", href: "https://registry.modelcontextprotocol.io/" }
     ]
   },
   {
     name: "ATA Protocol",
-    href: "https://github.com/olanokhin/ata-protocol",
-    summary: "Session-layer attestation for who authorized communication.",
-    desc: "Authorization Type Attestation protocol for agentic communication systems, now published as an active IETF Internet-Draft. TLS secures the channel; ATA identifies the class of party that authorized the session. The draft targets H2H, H2AI, AI2H, and AI2AI communication states across TLS, QUIC, MLS, WebRTC, MCP, and A2A-style systems without replacing identity layers such as mTLS, OAuth, SPIFFE, or FIDO2.",
-    tag: "Protocol",
-    meta: "IETF Internet-Draft · Python · Apache-2.0",
+    repo: "https://github.com/olanokhin/ata-protocol",
+    category: "Protocol design",
+    description: "An IETF Internet-Draft and proof of concept for attesting whether a person or an AI agent authorised a communication session.",
+    stack: "Python · Session-layer attestation",
     links: [
-      { label: "IETF Draft", href: "https://datatracker.ietf.org/doc/draft-anokhin-ata/", kind: "ietf" },
-      { label: "HF Demo", href: "https://huggingface.co/spaces/olanokhin/ata-protocol-demo", kind: "hf" }
+      { label: "IETF Internet-Draft", href: "https://datatracker.ietf.org/doc/draft-anokhin-ata/" },
+      { label: "Live demo", href: "https://huggingface.co/spaces/olanokhin/ata-protocol-demo" }
     ]
   },
   {
-    name: "bitplane-ann",
-    href: "https://github.com/olanokhin/bitplane-ann",
-    summary: "Resolution Capacity objective for progressive ANN search.",
-    desc: "English repo and PDF research artifact for the June 2026 paper \"Resolution Capacity: Beyond Reconstruction MSE for Progressive Approximate Nearest-Neighbor Search\". Shows why reconstruction MSE is the wrong objective for progressive RAG retrieval, introduces Resolution Capacity, compares Hadamard and PCA rotations, includes Python reference experiments, Rust-backed 25k/1M validation, SAQ comparison notes, and R6 beam+rerank evidence.",
-    tag: "Research Artifact",
-    meta: "Python · Apache-2.0 code · CC BY 4.0 paper · DOI",
-    links: [
-      { label: "DOI", href: "https://doi.org/10.5281/zenodo.20517605", kind: "doi" }
-    ]
+    name: "Bitplane ANN",
+    repo: "https://github.com/olanokhin/bitplane-ann",
+    category: "Vector search",
+    description: "A paper and set of experiments on how to preserve retrieval quality when approximate nearest-neighbour search uses only part of a compressed vector. It introduces Resolution Capacity and compares it with reconstruction error as a design objective.",
+    stack: "Python · Rust · ANN",
+    links: [{ label: "Paper (DOI)", href: "https://doi.org/10.5281/zenodo.20517605" }]
   },
   {
     name: "CPAR Framework",
-    href: "https://github.com/olanokhin/cpar-framework",
-    summary: "Blind iterative peer review by a cross-provider AI panel.",
-    desc: "Cross-Provider Adversarial Review framework where independent AI reviewers from different providers review a document blindly across iterations until consensus convergence. The design composes model strengths through the document as shared medium, uses web-grounded validation each round, and reduces herding, single-model blind spots, and default complimentary bias.",
-    tag: "Multi-Agent Review",
-    meta: "Python · Gradio · Apache-2.0 · working system + benchmarks",
-    links: [
-      { label: "HF Demo", href: "https://huggingface.co/spaces/olanokhin/cpar-framework", kind: "hf" }
-    ]
+    repo: "https://github.com/olanokhin/cpar-framework",
+    category: "Multi-agent review",
+    description: "A framework for independent AI reviewers from different providers to review a document in successive rounds. In a blind A/B evaluation, it outperformed a single-model baseline on 15 out of 15 criteria.",
+    stack: "Python · Gradio",
+    links: [{ label: "Live demo", href: "https://huggingface.co/spaces/olanokhin/cpar-framework" }]
   },
   {
-    name: "hnsw-turboquant-glove",
-    href: "https://github.com/olanokhin/hnsw-turboquant-glove",
-    summary: "TurboQuant-style HNSW scaling curve on GloVe-200.",
-    desc: "Benchmark and live demo for vector compression on real GloVe-200 embeddings. The app normalizes vectors, applies randomized Hadamard rotation, fits Lloyd-Max scalar codebooks for 1, 2, 4, 6, and 8 bits, rebuilds HNSW, and plots Recall@10 against compression. The practical result: 8-bit is the safe setting, 6-bit is aggressive but usable, and 4-bit needs reranking.",
-    tag: "Vector Search",
-    meta: "Python · Gradio · MIT · Hugging Face Space",
-    links: [
-      { label: "HF Demo", href: "https://huggingface.co/spaces/olanokhin/hnsw-turboquant-glove", kind: "hf" }
-    ]
+    name: "HNSW TurboQuant Benchmark",
+    repo: "https://github.com/olanokhin/hnsw-turboquant-glove",
+    category: "Vector search",
+    description: "I benchmarked recall against compression on GloVe-200 embeddings. On this dataset, 8-bit compression held up well, while 4-bit compression needed reranking.",
+    stack: "Python · HNSW · Gradio",
+    links: [{ label: "Live demo", href: "https://huggingface.co/spaces/olanokhin/hnsw-turboquant-glove" }]
   },
   {
-    name: "RCI: Recursive Convergent Inference",
-    href: "https://github.com/olanokhin/rci-inference",
-    summary: "Bottom-up MoE expansion until output convergence.",
-    desc: "Recursive Convergent Inference proposes dynamic module expansion for neural inference: start from a minimal active expert subset, expand through an affinity graph, and stop when the model's next-token distribution converges. Evaluated on OLMoE-1B-7B across 150 reasoning tasks, with the notable finding that the model's computational demand diverges from human difficulty labels.",
-    tag: "Inference Research",
-    meta: "Jupyter · Apache-2.0 · Colab reproducible",
-    links: [
-      { label: "Colab", href: "https://colab.research.google.com/drive/1hKGM_matDR-JZb-qk20x2gQ3aYiovhqx?usp=sharing", kind: "colab" }
-    ]
+    name: "Recursive Convergent Inference",
+    repo: "https://github.com/olanokhin/rci-inference",
+    category: "Inference research",
+    description: "An experiment that activates more experts in a mixture-of-experts model until its next-token distribution converges. In a run across 150 reasoning tasks, the amount of computation the model needed diverged from human difficulty labels.",
+    stack: "Jupyter · OLMoE",
+    links: [{ label: "Colab notebook", href: "https://colab.research.google.com/drive/1hKGM_matDR-JZb-qk20x2gQ3aYiovhqx?usp=sharing" }]
   }
 ];
 ---
 <Base
-  title="Projects | Alex Anokhin, Research and Open Source"
+  title="Projects | Alex Anokhin"
   description={description}
   path="/projects"
   active="projects"
 >
   <header class="hero">
-    <p class="eyebrow">// projects</p>
-    <h1 class="page-title">Research, publications & open source</h1>
-    <p class="page-lead">A working index for AI systems research, protocol ideas, agent architectures, vector search experiments, and open-source tools.</p>
+    <h1 class="page-title">Projects</h1>
+    <p class="page-lead">Open-source tools, working demos and research in applied AI.</p>
   </header>
-    <div class="grid">
-      {projects.map((project, index) => (
-        <details class="card" open={index === 0}>
-          <summary>
-            <div>
-              <div class="name">{project.name}</div>
-              <div class="summary">{project.summary}</div>
-            </div>
-            <span class="tag">{project.tag}</span>
-            <span class="chevron" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
-            </span>
-          </summary>
-          <div class="panel">
-            <div class="desc">{project.desc}</div>
-            <div class="actions">
-              <a class="btn btn-primary btn-sm" href={project.href} target="_blank" rel="noopener" aria-label={`Open ${project.name} on GitHub`}>
-                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                GitHub
-              </a>
-              {project.links.map((link) => (
-                <a class="btn btn-sm" href={link.href} target="_blank" rel="noopener" aria-label={`Open ${project.name} ${link.label}`}>
-                  {link.kind === "web" && (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18"/></svg>
-                  )}
-                  {link.kind === "pypi" && (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
-                  )}
-                  {link.kind === "hf" && (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 11v2"/><path d="M16 11v2"/><path d="M6.5 16.5c1.5 1 3.3 1.5 5.5 1.5s4-.5 5.5-1.5"/><path d="M5 9.5c0-3.6 3-6.5 7-6.5s7 2.9 7 6.5V14c0 3.9-3.1 7-7 7s-7-3.1-7-7V9.5Z"/></svg>
-                  )}
-                  {link.kind === "doi" && (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M5 12V5a2 2 0 0 1 2-2h8l4 4v5"/><path d="M5 18h1.5a2 2 0 0 0 0-4H5v6"/><path d="M11 14v6"/><path d="M15 14h2a2 2 0 0 1 0 4h-2v-4Z"/></svg>
-                  )}
-                  {link.kind === "colab" && (
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 17a5 5 0 0 1 0-10c3.5 0 5 5 7 5s3.5-5 7-5a5 5 0 0 1 0 10c-3.5 0-5-5-7-5s-3.5 5-7 5Z"/></svg>
-                  )}
-                  {link.label}
-                </a>
-              ))}
-              <div class="meta">{project.meta}</div>
-            </div>
-          </div>
-        </details>
-      ))}
-    </div>
+
+  <div class="project-list">
+    {projects.map(({ name, repo, category, description, stack, links }) => (
+      <article class="card project-card">
+        <p class="project-category">{category}</p>
+        <h2 class="h-block">{name}</h2>
+        <p class="card-text">{description}</p>
+        <p class="card-meta">{stack}</p>
+        <div class="project-links">
+          <a class="btn btn-sm" href={repo} target="_blank" rel="noopener" aria-label={`GitHub: ${name}`}>GitHub</a>
+          {links.map(({ label, href }) => (
+            <a class="btn btn-sm" href={href} target="_blank" rel="noopener" aria-label={`${label}: ${name}`}>{label}</a>
+          ))}
+        </div>
+      </article>
+    ))}
+  </div>
 </Base>
 
 <style>
-  .grid { display: grid; gap: var(--sp-3); }
-  .card { padding: 0; overflow: hidden; }
-  .card:hover, .card[open] { border-color: var(--accent-line); background: var(--surface-tint); }
-  .card summary {
-    list-style: none; cursor: pointer; padding: var(--sp-5);
-    display: grid; grid-template-columns: 1fr auto auto; align-items: flex-start; gap: var(--sp-4);
+  .project-list { display: grid; gap: var(--sp-3); }
+  .project-card { display: grid; gap: var(--sp-2); }
+  .project-category {
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
   }
-  .card summary::-webkit-details-marker { display: none; }
-  .card summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
-  .name { font-size: var(--fs-md); font-weight: 700; line-height: var(--lh-snug); color: var(--text-strong); }
-  .summary { margin-top: var(--sp-1); font-size: var(--fs-base); line-height: var(--lh-body); color: var(--text-body); }
-  .chevron {
-    width: 26px; height: 26px; border: 1px solid var(--line-strong); border-radius: var(--r-sm);
-    display: inline-grid; place-items: center; color: var(--text-muted); transition: transform var(--t), color var(--t), border-color var(--t);
-  }
-  .chevron svg { width: 14px; height: 14px; }
-  .card[open] .chevron { transform: rotate(180deg); color: var(--accent); border-color: var(--accent-line); }
-  .panel { padding: 0 var(--sp-5) var(--sp-5); display: grid; gap: var(--sp-4); border-top: 1px solid var(--line); }
-  .desc { padding-top: var(--sp-4); font-size: var(--fs-base); line-height: var(--lh-body); color: var(--text-body); max-width: var(--measure); }
-  .actions { margin-top: 0; }
-  .meta { font-size: var(--fs-sm); color: var(--text-muted); }
-  @media (max-width: 600px) {
-    .card summary { grid-template-columns: 1fr auto; padding: var(--sp-4); }
-    .panel { padding: 0 var(--sp-4) var(--sp-4); }
-    .tag { grid-column: 1 / -1; }
-  }
+  .project-card .card-text { max-width: var(--measure); }
+  .project-links { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
 </style>

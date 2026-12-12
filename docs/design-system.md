@@ -44,7 +44,8 @@ pixel font sizes, inline styles or one-off spacing.
 **Blue and amber are complementary** (hues about 219° and 36°, roughly 180° apart), so
 amber stands out on a blue page. Keep it that way:
 
-- amber appears at most **once per screen** as a filled element (the Book a call button);
+- amber appears at most **once per screen** as a filled element (the main booking button,
+  on `/services` the Expert Session);
 - amber as a thin mark (`.pr-proof` border, `.is-key` check, `.chip-cta`) is for evidence
   and key deliverables only;
 - everything else that needs colour is blue.
@@ -113,6 +114,8 @@ Weights: 400 text, 500 buttons and quiet emphasis, 600 strong emphasis, 700 titl
 | Loop | `components/Loop.astro` | four-step cycle; the fourth node is the result |
 | Principle row | `.pr-row` > `.pr-title`, `.pr-body`, `.pr-lead`, `.pr-detail`, `.pr-proof` | |
 | Highlight | `.hl` | an accent number inside running text |
+| Price list | `.service-columns` + `.service-list` > `.service-row` > `.service-name`, `.service-delivery` (`.service-outcome`), `.service-price` | three columns: name and format, result and detail, price and button; hairline rows, no cards |
+| Case | `.case-card` > `.case-tag`, `.case-title`, `.case-row`, `.case-result` | in `.grid-2`; the result line is the evidence, in accent |
 
 Older page classes (`.svc-card`, `.case-card`, `.tl-card`, `.r-card`, `.edu-card`, `.w-card`,
 `.mode-card`, `.hack-item`, `.tl-tag`, `.r-card-tag`, `.role`, `.pill` and their title and

@@ -2,7 +2,6 @@
 import Base from "../layouts/Base.astro";
 import Loop from "../components/Loop.astro";
 
-const BOOK = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3IPrYcUjKBHCkS-Dj-KTmVVTPK_QhE2pOXmJfB1GQrScUoxR9_awmwE2umfU_7bZAybO5fU6g9";
 const PDF = "https://drive.google.com/file/d/1Yg-OM82uO1DXLnS3fyM98ZHl4jFn35Kq/view";
 
 type Stage = { num: string; title: string; when: string; loop?: { nodes: [string, string, string, string]; note?: string; center: string }; text: string; get: string[]; key?: string };
@@ -143,8 +142,8 @@ const jsonld = {
       project, from enterprise AI at Exyte to a client knowledge platform.
     </p>
     <div class="contact-row">
-      <a href={BOOK} target="_blank" rel="noopener" class="btn btn-cta">Book a call</a>
-      <a href={PDF} target="_blank" rel="noopener" class="btn">One-page overview (PDF) ↗</a>
+      <a href={PDF} target="_blank" rel="noopener" class="btn btn-primary">One-page overview (PDF) ↗</a>
+      <a href="/services" class="btn">View services</a>
     </div>
     <div class="metrics">
       <div class="metric">
@@ -225,11 +224,11 @@ const jsonld = {
 
   <section id="contact">
     <div class="cta-box">
-      <h2>See it on a real project</h2>
-      <p>Happy to walk you through how this works on a real project. In a 30-minute call we look at your problem, your data and what a first milestone could look like.</p>
+      <h2>Apply this to your project</h2>
+      <p>Explore expert sessions, technical reviews and implementation if you want to work through a specific problem together.</p>
       <div class="contact-row">
-        <a href={BOOK} target="_blank" rel="noopener" class="btn btn-cta">Book a call</a>
-        <a href="mailto:olanokhin@gmail.com" class="btn">olanokhin@gmail.com</a>
+        <a href="/services" class="btn btn-primary">View services</a>
+        <a href="mailto:olanokhin@gmail.com" class="btn">Email me</a>
       </div>
     </div>
   </section>

@@ -20,11 +20,11 @@ const { title, description, path, active = "", noindex = false, ogType = "websit
 const canonical = `https://olanokhin.com${path}`;
 const ogImage = image ?? "https://olanokhin.com/img/social-media-card.jpg";
 const links = [
-  { href: "/#services", label: "Services", key: "services" },
+  { href: "/", label: "Home", key: "home" },
+  { href: "/career", label: "Career & CV", key: "career" },
   { href: "/how-i-work", label: "How I Work", key: "how" },
-  { href: "/career", label: "Career", key: "career" },
-  { href: "/about", label: "About", key: "about" },
-  { href: "/projects", label: "Projects", key: "projects" }
+  { href: "/projects", label: "Projects", key: "projects" },
+  { href: "/services", label: "Services", key: "services" }
 ];
 ---
 <!DOCTYPE html>
@@ -71,7 +71,9 @@ const links = [
   <input id="nav-toggle" class="nav-toggle" type="checkbox" aria-label="Toggle navigation" />
   <label class="nav-menu-btn" for="nav-toggle" aria-hidden="true"><span></span></label>
   <ul class="nav-links">
-    {links.map((l) => <li><a href={l.href} class={active === l.key ? "active" : ""}>{l.label}</a></li>)}
+    {links.map((l) => (
+      <li><a href={l.href} class:list={{ active: active === l.key }} aria-current={active === l.key ? "page" : undefined}>{l.label}</a></li>
+    ))}
   </ul>
 </nav>
 

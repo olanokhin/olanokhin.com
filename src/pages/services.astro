@@ -1,0 +1,200 @@
+---
+import Base from "../layouts/Base.astro";
+
+const services = [
+  {
+    title: "Expert Session",
+    price: "€95",
+    format: "60-minute video call",
+    outcome: "A decision you can act on",
+    detail: "Bring a question about your offer, first customers, tech stack or where AI fits. We’ll work through it live and agree on a next step.",
+    action: "Book a session"
+  },
+  {
+    title: "Setup Session",
+    price: "€195",
+    format: "2 hours · screen sharing",
+    outcome: "A working setup on your machine",
+    detail: "During the call, we connect your AI agent, apps and MCP servers, then run a real task together on your machine.",
+    action: "Book setup"
+  },
+  {
+    title: "Technical Review & Action Plan",
+    price: "€495",
+    format: "2 calls · 1 repository",
+    outcome: "A written plan of what to fix first",
+    detail: "Between calls, I review your Git repository with read-only access and write an action plan. On the second call, we go through my findings and agree what to tackle first.",
+    action: "Discuss a review"
+  },
+  {
+    title: "Guided Implementation",
+    price: "€1,495",
+    format: "5 × 60 min · one week recommended",
+    outcome: "Work through one milestone with a tech lead",
+    detail: "I set aside an hour before each call to review your code and prepare written feedback and a draft plan. We spend 30 minutes on the review and 30 refining the plan. Schedule the five calls within four weeks.",
+    action: "Discuss a project"
+  },
+  {
+    title: "Done-for-you Implementation",
+    price: "€8,000",
+    format: "80 hours · 2 weeks full-time",
+    outcome: "A feature or workflow built for you",
+    detail: "We agree what to build. I implement it, test the result and hand it over with instructions to run it.",
+    action: "Discuss a sprint"
+  }
+];
+
+const [consultation] = services;
+
+// Proof for the buyer's questions: can he check demand, sell, ship and measure?
+// Facts and limits: 36-plan/extended-profile-consolidated-2026-12-09.md, sections 6, 8–10.
+const proof = [
+  {
+    tag: "Equipment rental",
+    title: "Tested demand before buying anything",
+    description: "I advertised a turnkey projector rental with a 50% deposit to hold the date, before I owned a projector.",
+    result: "Eight prepaid bookings paid for the first kit."
+  },
+  {
+    tag: "Real estate",
+    title: "Found clients and closed the deals myself",
+    description: "I ran the whole cycle: creative, landing page, ads, viewings and the signing with the developer.",
+    result: "First deal within the three-month trial, an agency record for a newcomer."
+  },
+  {
+    tag: "Wire",
+    title: "Took a prototype to the team that ships it",
+    description: "I built a call-notes prototype in one day, took it to internal testing and handed it over to the engineers.",
+    result: "Cut meeting review time roughly fourfold."
+  },
+  {
+    tag: "Facilities management · NDA",
+    title: "Showed the AI system got better",
+    description: "On the client’s test set, I measured each change against the previous version of the search.",
+    result: "Answer quality 38% → 68%, right document found 71% → 87%."
+  }
+];
+const contactEmail = "olanokhin@gmail.com";
+const serviceInquiry = (title: string) => {
+  const subject = encodeURIComponent(title);
+  const body = encodeURIComponent("Hi Alex,\r\n\r\nHere’s what I’d like help with:\r\n");
+  return `mailto:${contactEmail}?subject=${subject}&body=${body}`;
+};
+const consultationHref = serviceInquiry(consultation.title);
+
+const terms = [
+  ["Engagement", "Sessions and reviews at the listed prices. For implementation, we agree the scope and deliverables before work starts."],
+  ["Location", "Remote from Germany. Clients in the EU, UK and worldwide; on-site in Germany by arrangement"],
+  ["Language", "Calls in English; written communication in English or German"],
+  ["Contract", "B2B contract and invoice from Germany; code and IP transfer to you on payment"],
+  ["Data", "GDPR-compliant work, EU hosting where needed, NDA welcome"],
+  ["Start", "Available for new projects"]
+];
+
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Alex Anokhin, Product and Applied AI Consulting",
+  url: "https://olanokhin.com/services",
+  image: "https://olanokhin.com/img/social-media-card.jpg",
+  founder: { "@id": "https://olanokhin.com/#person" },
+  areaServed: ["DE", "EU", "GB", "US"],
+  availableLanguage: ["en", "de"],
+  serviceType: services.map((service) => service.title),
+  address: { "@type": "PostalAddress", addressCountry: "DE" }
+};
+---
+<Base
+  title="Services & Prices | Alex Anokhin"
+  description="Book a €95 Expert Session with Alex Anokhin, get your AI tools set up, or get help reviewing and implementing your project. See all five packages and prices."
+  path="/services"
+  active="services"
+  jsonld={jsonld}
+>
+  <header class="hero">
+    <p class="eyebrow">Services</p>
+    <h1 class="page-title">Know what to do next with your product.</h1>
+    <p class="page-lead">
+      Bring a question about what to sell, what to build or how to make it work.
+      In one hour, we’ll figure out what’s holding you up and pick a next step.
+    </p>
+    <div class="contact-row">
+      <a href={consultationHref} class="btn btn-cta" title="Book by email">{consultation.action}</a>
+      <span class="booking-meta">{consultation.price} · 60 min</span>
+      <a href="#packages" class="hero-services-link">See all packages <span aria-hidden="true">↓</span></a>
+    </div>
+  </header>
+
+  <!-- SERVICES -->
+  <section id="packages" aria-labelledby="services-title">
+    <h2 class="h-block home-section-title" id="services-title">Services and prices</h2>
+    <div class="service-columns" aria-hidden="true">
+      <span>Service</span>
+      <span>What you get</span>
+      <span>Price</span>
+    </div>
+    <ul class="service-list" role="list">
+      {services.map((service) => (
+        <li class="service-row">
+          <div class="service-name">
+            <h3>{service.title}</h3>
+            <p>{service.format}</p>
+          </div>
+          <div class="service-delivery">
+            <p class="service-outcome">{service.outcome}</p>
+            <p>{service.detail}</p>
+          </div>
+          <div class="service-price">
+            <p>{service.price}</p>
+            <a href={serviceInquiry(service.title)} class:list={["btn btn-sm", { "btn-primary": service === consultation }]}>
+              {service.action}
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- PROOF -->
+  <section id="proof" aria-labelledby="proof-title">
+    <h2 class="h-block home-section-title" id="proof-title">Why I can help</h2>
+    <p class="prose">
+      About 15 years of technical and entrepreneurial work. I launched my own services, found clients and sold
+      to them myself. For the last three years I’ve built software and applied AI, so I can work through the
+      problem with you, build the solution and check it on real data.
+    </p>
+    <div class="grid-2 proof-grid">
+      {proof.map((c) => (
+        <article class="case-card">
+          <span class="case-tag">{c.tag}</span>
+          <h3 class="case-title">{c.title}</h3>
+          <p class="case-row">{c.description}</p>
+          <p class="case-result">{c.result}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- TERMS -->
+  <section id="terms">
+    <p class="section-label">// how we work together</p>
+    <div class="terms-grid">
+      {terms.map(([k, v]) => (
+        <div class="term">
+          <div class="term-k">{k}</div>
+          <div class="term-v">{v}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="contact" class="booking-close">
+    <h2 class="h-block">Start with a conversation</h2>
+    <p>Email me a short note about your question. I’ll reply to arrange a time and payment.</p>
+    <div class="contact-row">
+      <a href={consultationHref} class="btn btn-cta" title="Book by email">{consultation.action}</a>
+      <span class="booking-meta">{consultation.price} · 60 min</span>
+    </div>
+  </section>
+</Base>

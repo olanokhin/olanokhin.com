@@ -6,7 +6,7 @@
 - n8n: automation, summarization, dedupe, Telegram review, and GitHub publishing.
 - Telegram: approval cockpit.
 - GitHub: source of truth for published content.
-- Vercel: static deployment from GitHub.
+- Cloudflare Workers (static assets): deploys from GitHub via Workers Builds; config in `wrangler.jsonc`, redirects in `public/_redirects`.
 
 ## Recommended Flow
 
@@ -18,7 +18,7 @@ n8n cron
   -> Telegram review
   -> approve / rewrite / reject
   -> GitHub API creates MDX file in src/content/news
-  -> Vercel deploys Astro site
+  -> Cloudflare deploys Astro site
 ```
 
 ## MVP Automation
@@ -31,7 +31,7 @@ Obsidian note or saved URL
   -> Alex reviews in Obsidian
   -> Telegram approve command
   -> n8n commits the file to GitHub with status: published
-  -> Vercel builds production
+  -> Cloudflare builds production
 ```
 
 Keep ideation and private notes outside this repository. The website repo should only receive reviewable draft files or approved published files that match the content schema.
@@ -95,7 +95,7 @@ Manual trigger / Cron
   -> GitHub update file to published on approve
 ```
 
-Use GitHub as the publishing boundary. Do not call Vercel directly for content publication; the GitHub commit should trigger Vercel.
+Use GitHub as the publishing boundary. Do not deploy to Cloudflare directly for content publication; the GitHub commit should trigger the Cloudflare build.
 
 ## Obsidian Vault Shape
 
@@ -132,4 +132,4 @@ linkedin_hook: ""
 
 ## Publication Rule
 
-Telegram approval should publish to GitHub, not directly to Vercel. Vercel should remain a pure build target.
+Telegram approval should publish to GitHub, not directly to Cloudflare. Cloudflare should remain a pure build target.

@@ -1,0 +1,3 @@
+# Served by Cloudflare static assets before any file lookup.
+/about    /career#about  301
+/about/   /career#about  301

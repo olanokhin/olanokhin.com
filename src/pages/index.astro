@@ -2,21 +2,37 @@
 import Base from "../layouts/Base.astro";
 
 const contactEmail = "olanokhin@gmail.com";
+// Google Calendar appointment schedule: free 15-minute intro call.
+const callHref = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ3IPrYcUjKBHCkS-Dj-KTmVVTPK_QhE2pOXmJfB1GQrScUoxR9_awmwE2umfU_7bZAybO5fU6g9";
 
+// Newest first. Title and description may hold links.
 const cases = [
   {
-    tag: "Wire",
-    title: "From a one-day prototype to an AI note-taking MVP",
-    description: "I built and pitched the prototype, then led the AI implementation alongside product, design, mobile, backend and security.",
-    result: "Cut meeting review time roughly fourfold."
+    tag: "Facilities management · NDA",
+    title: "Search, chat and document review on Azure",
+    description: "I scoped and built the platform with the client’s business stakeholders, modelling documents by what they contain rather than by file.",
+    result: "Raised answer quality by 30 percentage points against a standard hybrid RAG baseline."
+  },
+  {
+    tag: "Own product",
+    title: '<a href="https://tensorlupa.com/">TensorLupa</a>: see how a language model picks every word',
+    description: 'Give it up to three words, and a small language model writes a story with them. At each word you see the five options it chose between and which earlier words it looked at. It runs in your browser. I trained both models inside from scratch: <a href="https://tensorlupa.com/models/micro-qwen3">micro-qwen3</a> and <a href="https://tensorlupa.com/models/micro-qwen4-umolt">micro-qwen4-UMoLT</a>.',
+    result: "143 browsers ran the model in the first four weeks after launch."
   },
   {
     tag: "Exyte",
     title: "Multilingual data enrichment",
     description: "I used deterministic filtering, caching and a glossary procurement managers could maintain to process data in 20+ languages.",
     result: "Cut rows sent to the model from about 1 million to 115,000."
+  },
+  {
+    tag: "Wire",
+    title: "From a one-day prototype to an AI note-taking MVP",
+    description: "I built and pitched the prototype, then led the AI implementation alongside product, design, mobile, backend and security.",
+    result: "Cut meeting review time roughly fourfold."
   }
 ];
+
 
 const jsonld = [
   {
@@ -74,6 +90,13 @@ const jsonld = [
     author: { "@id": "https://olanokhin.com/#person" }
   }
 ];
+
+
+const steps = [
+  { title: "Agree on success", text: "with the people who own the problem, before any code." },
+  { title: "Test on real data", text: "every design choice, so we know what works and why." },
+  { title: "Hand it over", text: "with what worked recorded in the repo, so your team can take over." }
+];
 ---
 <Base
   title="Alex Anokhin | Applied AI Engineer"
@@ -81,23 +104,25 @@ const jsonld = [
   path="/"
   active="home"
   jsonld={jsonld}
+  bodyClass="home-v2"
 >
-  <header class="hero">
-    <div class="hero-grid">
-      <div>
-        <p class="hero-name"><img class="hero-avatar" src="/img/portrait.jpg" alt="" width="590" height="738" /><b>Alex Anokhin</b></p>
-        <h1 class="hero-offer">Applied AI Engineer</h1>
-        <p class="subtitle">
-          I work directly with teams to build and deploy AI agents and document systems, from defining the problem to evaluating the system on real data.
-        </p>
-        <div class="contact-row">
-          <a href="/career" class="btn btn-primary">Career &amp; CV</a>
-          <a href="/services" class="btn">View services</a>
-        </div>
-        <p class="hero-secondary" id="contact"><a href={`mailto:${contactEmail}`} class="hero-email-link">Email me</a></p>
+  <header class="v2-hero">
+    <div class="v2-hero-text">
+      <p class="v2-name"><img class="hero-avatar" src="/img/portrait.jpg" alt="" width="590" height="738" />Alex Anokhin</p>
+      <h1 class="v2-title">Applied AI Engineer</h1>
+      <p class="subtitle">
+        I work directly with teams to build and deploy AI agents and document systems, from defining the problem to evaluating the system on real data.
+      </p>
+      <div class="contact-row">
+        <a href={callHref} target="_blank" rel="noopener" class="btn btn-cta">Book a free 15-minute call</a>
+        <a href="/career" class="btn">Career &amp; CV</a>
       </div>
+      <p class="v2-call-note">On the call we look at your problem and decide whether I can help and what to do first.</p>
+    </div>
+
+    <div class="v2-hero-visual">
       <img
-        class="hero-photo"
+        class="v2-photo"
         src="/img/portrait.jpg"
         alt="Alex Anokhin"
         width="590"
@@ -107,59 +132,61 @@ const jsonld = [
         fetchpriority="high"
       />
     </div>
-
-    <p class="trust">Built AI products at <b>Wire</b> and <b>Exyte</b> · Mentor and technical expert at <b>Campus Founders</b></p>
   </header>
 
-  <section id="services" aria-labelledby="services-title">
-    <h2 class="h-block home-section-title" id="services-title">Consulting &amp; implementation</h2>
-    <div class="prose">
-      <p>I offer paid expert sessions, AI setup, technical reviews and implementation for founders and small teams.</p>
-    </div>
-    <div class="contact-row">
-      <a href="/services" class="btn">Services and prices</a>
-    </div>
-  </section>
+  <ul class="v2-proof">
+    <li>AI products at <b>Wire</b> and <b>Exyte</b></li>
+    <li>Mentor at <b>Campus Founders</b></li>
+    <li>Won <b>three hackathons</b></li>
+    <li>Trained <b>two language models</b></li>
+  </ul>
 
-  <section id="how-i-work" aria-labelledby="how-title">
-    <h2 class="h-block home-section-title" id="how-title">How I Work</h2>
-    <p class="prose">I agree on what success looks like with the people who own the problem, then test design choices with real data. I record what worked and why in the repo so the team can take over.</p>
-    <div class="contact-row">
-      <a href="/how-i-work" class="btn">Read the full method</a>
-      <a href="https://drive.google.com/file/d/1Yg-OM82uO1DXLnS3fyM98ZHl4jFn35Kq/view" target="_blank" rel="noopener" class="btn">One-page overview (PDF) ↗</a>
+  <section class="v2-row" id="cases" aria-labelledby="cases-title">
+    <div class="v2-row-head">
+      <h2 class="v2-h2" id="cases-title">Selected work</h2>
+      <p class="v2-row-note">Products I built with teams, and one of my own.</p>
     </div>
-  </section>
-
-  <section id="cases" aria-labelledby="cases-title">
-    <h2 class="h-block home-section-title" id="cases-title">Selected work</h2>
-    <div class="grid-2">
+    <div class="v2-row-body grid-2">
       {cases.map((c) => (
         <article class="case-card">
           <span class="case-tag">{c.tag}</span>
-          <h3 class="case-title">{c.title}</h3>
-          <p class="case-row">{c.description}</p>
+          <h3 class="case-title" set:html={c.title} />
+          <p class="case-row" set:html={c.description} />
           <p class="case-result">{c.result}</p>
         </article>
       ))}
-      <article class="case-card case-card-wide">
-        <span class="case-tag">Own product</span>
-        <h3 class="case-title"><a href="https://tensorlupa.com/">TensorLupa</a>: see how a language model picks every word</h3>
-        <p class="case-row">
-          You give it up to three words, and a small language model writes a story with them, word by word.
-          At each step you see the five words it was choosing between and which earlier words it was looking at.
-          Move a slider and the story rewrites itself. It all runs on your own computer, in the browser.
-          I trained both models inside from scratch:
-          <a href="https://tensorlupa.com/models/micro-qwen3">micro-qwen3</a> and
-          <a href="https://tensorlupa.com/models/micro-qwen4-umolt">micro-qwen4-UMoLT</a>.
-        </p>
-        <p class="case-result">143 browsers ran the model in the first four weeks after launch.</p>
-      </article>
     </div>
   </section>
 
-  <section id="references" aria-labelledby="references-title">
-    <h2 class="h-block home-section-title" id="references-title">References</h2>
-    <div class="research-grid">
+  <section class="v2-row" id="help" aria-labelledby="help-title">
+    <div class="v2-row-head">
+      <h2 class="v2-h2" id="help-title">How I can help</h2>
+      <p class="v2-row-note">For founders and small teams.</p>
+    </div>
+    <div class="v2-row-body">
+      <p class="prose">Expert sessions, AI setup, technical reviews and hands-on implementation. Each package has a fixed scope and price.</p>
+      <ol class="v2-steps">
+        {steps.map((s, i) => (
+          <li>
+            <span class="v2-step-num" aria-hidden="true">{i + 1}</span>
+            <p><b>{s.title}</b> {s.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="contact-row">
+        <a href="/services" class="btn btn-primary">Services and prices</a>
+        <a href="/how-i-work" class="btn">Read the full method</a>
+        <a href="https://drive.google.com/file/d/1Yg-OM82uO1DXLnS3fyM98ZHl4jFn35Kq/view" target="_blank" rel="noopener" class="btn">One-page overview (PDF) ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="v2-row" id="references" aria-labelledby="references-title">
+    <div class="v2-row-head">
+      <h2 class="v2-h2" id="references-title">References</h2>
+      <p class="v2-row-note">Letters from the teams I worked with.</p>
+    </div>
+    <div class="v2-row-body research-grid">
       <a href="https://drive.google.com/file/d/12dAlOwA8fWtJtyjrvQVW0wSvhhiG0YI2/view" target="_blank" rel="noopener" class="r-card">
         <div>
           <div class="r-card-name">Exyte: recommendations</div>
@@ -177,12 +204,100 @@ const jsonld = [
     </div>
   </section>
 
-
+  <section class="cta-box v2-close" id="contact" aria-labelledby="close-title">
+    <h2 id="close-title">Not sure where AI fits in your project?</h2>
+    <p>Book a free 15-minute call. We look at the problem together. If I can help, I suggest what to do first. If I can't, I say so.</p>
+    <div class="contact-row">
+      <a href={callHref} target="_blank" rel="noopener" class="btn btn-cta">Book a free 15-minute call</a>
+      <a href={`mailto:${contactEmail}`} class="hero-email-link">or email me</a>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .case-card-wide { grid-column: 1 / -1; }
-  .case-card-wide a { white-space: nowrap; color: var(--text-strong); text-decoration: underline; text-underline-offset: 3px; }
-  .case-card-wide a:hover { color: var(--accent); }
-</style>
+  :global(body.home-v2 .container) { max-width: 1120px; }
+  :global(body.home-v2)::after { opacity: .2; }
 
+  /* Hero */
+  .v2-hero {
+    display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: var(--sp-8); align-items: center;
+    min-height: calc(100vh - 116px - var(--sp-8)); max-height: 760px; padding-bottom: var(--sp-7);
+    animation: fadeUp .7s ease both;
+  }
+  .v2-name {
+    display: flex; align-items: center; gap: var(--sp-2); margin-bottom: var(--sp-4);
+    font-size: var(--fs-md); font-weight: 500; color: var(--text);
+  }
+  .v2-title {
+    font-size: clamp(2.6rem, 6.2vw, 4.25rem); font-weight: 800; line-height: 1.02;
+    letter-spacing: -.035em; color: var(--text-strong);
+  }
+  .v2-hero .subtitle { font-size: var(--fs-lg); line-height: 1.55; max-width: 34ch; }
+  .v2-hero .contact-row { margin-top: var(--sp-6); }
+  .v2-hero .btn { padding: 13px var(--sp-5); font-size: var(--fs-base); }
+  .v2-call-note { margin-top: var(--sp-3); font-size: var(--fs-sm); color: var(--text-muted); max-width: 46ch; }
+
+  .v2-hero-visual { position: relative; }
+  .v2-photo {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+    border-radius: var(--r-md); border: 1px solid var(--line-strong); box-shadow: var(--shadow-lift);
+  }
+
+  @media (prefers-reduced-motion: reduce) { .v2-hero { animation: none; } }
+
+  /* Proof strip */
+  .v2-proof {
+    list-style: none; display: grid; grid-template-columns: repeat(4, 1fr);
+    margin-bottom: var(--sp-8); border-block: 1px solid var(--line-strong);
+  }
+  .v2-proof li { padding: var(--sp-5) var(--sp-3); font-size: var(--fs-base); color: var(--text-muted); text-align: center; text-wrap: balance; }
+  .v2-proof li + li { border-left: 1px solid var(--line); }
+  .v2-proof b { color: var(--text-strong); font-weight: 600; white-space: nowrap; }
+  .v2-proof + .v2-row { border-top: 0; padding-top: 0; }
+
+  /* Section rows */
+  .v2-row {
+    display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--sp-7);
+    padding-top: var(--sp-7); border-top: 1px solid var(--line-strong); margin-bottom: var(--sp-8);
+  }
+  .v2-h2 { font-size: var(--fs-xl); font-weight: 800; line-height: var(--lh-snug); letter-spacing: -.015em; color: var(--text-strong); }
+  .v2-row-note { margin-top: var(--sp-2); font-size: var(--fs-sm); line-height: 1.5; color: var(--text-muted); }
+  .v2-row-body .contact-row { margin-top: var(--sp-5); }
+  .v2-row-body > .prose { font-size: var(--fs-md); color: var(--text); }
+
+  .case-card a { white-space: nowrap; color: var(--text-strong); text-decoration: underline; text-underline-offset: 3px; }
+  .case-card a:hover { color: var(--accent); }
+
+  .v2-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-3); margin-top: var(--sp-5); }
+  .v2-steps li { padding: var(--sp-4); border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+  .v2-step-num {
+    display: flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-bottom: var(--sp-3);
+    border-radius: 50%; background: var(--accent); color: var(--text-strong); font-size: var(--fs-sm); font-weight: 700;
+  }
+  .v2-steps p { font-size: var(--fs-base); line-height: 1.55; color: var(--text-body); }
+  .v2-steps b { display: block; margin-bottom: var(--sp-1); color: var(--text-strong); font-weight: 700; }
+
+  .v2-close { padding: var(--sp-7) var(--sp-6); margin-bottom: 0; }
+  .v2-close p { max-width: 560px; }
+
+  @media (max-width: 900px) {
+    .v2-hero { grid-template-columns: minmax(0, 1fr) 260px; gap: var(--sp-6); min-height: 0; }
+    .v2-row { grid-template-columns: 1fr; gap: var(--sp-4); }
+    .v2-proof { grid-template-columns: repeat(2, 1fr); }
+    .v2-proof li:nth-child(3) { border-left: 0; }
+    .v2-proof li:nth-child(n+3) { border-top: 1px solid var(--line); }
+  }
+
+  @media (max-width: 600px) {
+    .v2-hero { grid-template-columns: 1fr; gap: var(--sp-5); max-height: none; padding-bottom: var(--sp-6); }
+    .v2-hero .hero-avatar { display: block; }
+    .v2-hero .subtitle { font-size: var(--fs-md); }
+    .v2-hero .btn { width: 100%; justify-content: center; }
+    .v2-hero-visual { padding-bottom: 0; }
+    .v2-photo { display: none; }
+    .v2-proof { grid-template-columns: 1fr; }
+    .v2-proof li { padding: var(--sp-3) 0; text-align: left; }
+    .v2-proof li + li { border-left: 0; border-top: 1px solid var(--line); }
+    .v2-steps { grid-template-columns: 1fr; }
+  }
+</style>

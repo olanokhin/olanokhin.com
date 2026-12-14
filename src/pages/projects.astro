@@ -8,17 +8,20 @@ const projects = [
     name: "micro-qwen4-UMoLT",
     repo: "https://github.com/olanokhin/micro-qwen4-umolt",
     category: "Small models",
-    description: "I designed and trained a 15M-parameter hybrid language model from scratch, with about 3M parameters active per token. It combines Gated DeltaNet and attention layers, a mixture of experts and U-shaped loops adapted from the Mixture-of-Loops Transformer paper. It writes short stories to order and runs on an ESP32-S3 in 8 MB at 35.6 tokens per second on one core. Every design decision is recorded with its runs and numbers.",
-    stack: "MLX · Metal · C",
+    description: "I designed and trained a 15M-parameter hybrid language model from scratch, with about 3M parameters active per token. It combines Gated DeltaNet and attention layers, a mixture of experts and U-shaped loops adapted from the Mixture-of-Loops Transformer paper. It writes short stories to order. On an ESP32-S3 it takes 8 MB in 4-bit weights and works fully offline: the board starts its own Wi-Fi network and serves a web page, so a phone can join and generate stories at about 38 tokens per second. Every design decision is recorded with its runs and numbers.",
+    stack: "MLX · Metal · C · ESP32-S3 N16R8",
     links: [{ label: "Model weights", href: "https://huggingface.co/olanokhin/micro-qwen4-umolt" }]
   },
   {
     name: "micro-qwen3",
     repo: "https://github.com/olanokhin/micro-qwen3-esp32",
     category: "Small models",
-    description: "I trained a 1.06M-parameter model from scratch using the Qwen3 architecture. Its C inference core runs offline on an ESP32-S3 at 70+ tokens per second. The repository includes the training code, tokenizer, firmware and experiment logs.",
-    stack: "C · Python · MLX",
-    links: [{ label: "Model weights", href: "https://huggingface.co/olanokhin/micro-qwen3" }]
+    description: "I trained a 1.06M-parameter model from scratch using the Qwen3 architecture. On an ESP32-S3 it works fully offline: the board starts its own Wi-Fi network and serves a web page, so a phone can join and generate stories at about 72 tokens per second. A board can be flashed straight from the browser. The repository includes the training code, tokenizer, firmware and experiment logs.",
+    stack: "C · Python · MLX · ESP32-S3 N16R8",
+    links: [
+      { label: "Model weights", href: "https://huggingface.co/olanokhin/micro-qwen3" },
+      { label: "Flash a board", href: "https://tensorlupa.com/flash" }
+    ]
   },
   {
     name: "TensorLupa",

@@ -1,9 +1,17 @@
 ---
 import Base from "../layouts/Base.astro";
 
-const description = "Open source AI projects and research by Alex Anokhin: a Qwen3-architecture model on an ESP32, an in-browser interpretability studio, MCP research tools, AI security skills and vector search papers.";
+const description = "Open source AI projects and research by Alex Anokhin: two small language models trained from scratch for an ESP32, an in-browser interpretability studio, MCP research tools, AI security skills and vector search papers.";
 
 const projects = [
+  {
+    name: "micro-qwen4-UMoLT",
+    repo: "https://github.com/olanokhin/micro-qwen4-umolt",
+    category: "Small models",
+    description: "I designed and trained a 15M-parameter hybrid language model from scratch, with about 3M parameters active per token. It combines Gated DeltaNet and attention layers, a mixture of experts and U-shaped loops adapted from the Mixture-of-Loops Transformer paper. It writes short stories to order and runs on an ESP32-S3 in 8 MB at 35.6 tokens per second on one core. Every design decision is recorded with its runs and numbers.",
+    stack: "MLX · Metal · C",
+    links: [{ label: "Model weights", href: "https://huggingface.co/olanokhin/micro-qwen4-umolt" }]
+  },
   {
     name: "micro-qwen3",
     repo: "https://github.com/olanokhin/micro-qwen3-esp32",
@@ -16,7 +24,7 @@ const projects = [
     name: "TensorLupa",
     repo: "https://github.com/olanokhin/tensorlupa",
     category: "Interpretability",
-    description: "I built and launched a browser studio that runs micro-qwen3 locally and shows its token candidates and attention patterns at every layer. It runs in WebAssembly and is designed for teaching and debugging transformers.",
+    description: "I built and launched a browser studio that runs micro-qwen3 and micro-qwen4-UMoLT locally and shows their token candidates and attention patterns at every layer. It runs in WebAssembly and is designed for teaching and debugging transformers.",
     stack: "C · WebAssembly · JavaScript",
     links: [{ label: "Live demo", href: "https://tensorlupa.com" }],
     stats: [

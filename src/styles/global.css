@@ -85,6 +85,7 @@
   /* Layout */
   --measure: 62ch;      /* max line length for running text */
   --container: 780px;
+  --container-wide: 1120px; /* home and How I Work: body.page-wide */
   --nav-h: 52px;
 }
 

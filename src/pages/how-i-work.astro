@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Loop from "../components/Loop.astro";
+import { freeCallHref } from "../data/links";
 
 const PDF = "https://drive.google.com/file/d/1Yg-OM82uO1DXLnS3fyM98ZHl4jFn35Kq/view";
 
@@ -46,22 +47,22 @@ const principles: Principle[] = [
   {
     icon: "plan",
     title: "Turn the business problem into a plan",
-    lead: "Interview the people who own it, write business, functional and non-functional requirements, then user stories with acceptance criteria, grouped into epics, tasks and an execution plan.",
-    detail: "AI where it earns its place, plain code where it is enough.",
+    lead: "Requirements come from interviews with the people who own the problem, not from a feature list.",
+    detail: "Each user story has acceptance criteria and sits in an epic with tasks and an execution plan, so everyone knows what done means before the build starts.",
     proof: { tag: "Exyte", text: "four AI solutions in 3–5-week cycles, two of them taken into daily use right away." }
   },
   {
     icon: "adr",
     title: "Record every architecture decision in the repo",
-    lead: "Treat agent-written code as legacy from day one: each decision is an ADR linked to its commits, so any engineer can take the system over.",
-    detail: "Its reasoning is gone once the session ends. So each Architecture Decision Record keeps the options, parameters and results, and any engineer, or their coding agent, can pick up where the last decision left off."
+    lead: "Agent-written code is legacy from day one: the agent's reasoning is gone once the session ends.",
+    detail: "So each decision is an Architecture Decision Record next to the code, with the options, parameters and results, linked to its commits. Any engineer, or their coding agent, can pick up where the last decision left off."
   },
   {
     icon: "exp",
     title: "Decide by experiment",
-    lead: "Every design choice starts as a hypothesis tested on a grid of candidates; build on the measured winner and record the evidence in the ADR.",
-    detail: "From retrieval settings to extraction models and thresholds, nothing is chosen by taste or by a demo.",
-    proof: { tag: "Client platform", text: "+30 pp answer quality and +16 pp retrieval accuracy over a standard hybrid-RAG baseline." }
+    lead: "Nothing is chosen by taste or by a demo.",
+    detail: "Retrieval settings, extraction models and thresholds each run as a small experiment on the test set. The measured winner goes into the build.",
+    proof: { tag: "Facilities management · NDA", text: "+30 pp answer quality and +16 pp retrieval accuracy over a standard hybrid-RAG baseline." }
   },
   {
     icon: "swap",
@@ -73,14 +74,14 @@ const principles: Principle[] = [
   {
     icon: "target",
     title: "Measure every change against the previous version",
-    lead: "Evaluation-driven development: accuracy on a test set built from the stakeholders' real questions; each milestone is accepted against its criteria.",
-    detail: "The test set includes edge cases and \"no good answer\" cases. It comes first on a new project, grows with new cases at every milestone, and each milestone ships with its results.",
-    proof: { tag: "Client platform", text: "Milestone 1 signed off at a live demo, measured on 21 stakeholder questions." }
+    lead: "Every change is measured on the test set against the previous version.",
+    detail: "The test set comes from the stakeholders' real questions, includes edge cases and \"no good answer\" cases, and grows at every milestone. Each milestone ships with its results.",
+    proof: { tag: "Facilities management · NDA", text: "Milestone 1 signed off at a live demo, measured on 21 stakeholder questions." }
   },
   {
     icon: "shield",
     title: "Build in security and cost from the start",
-    lead: "An OWASP-based review of every solution and AI spend tracked per run, so data, budget and attack surface stay under control.",
+    lead: "Every solution gets an OWASP-based review, and AI spend is tracked per run.",
     detail: "Least-privilege access keeps a mistake small, client data stays in the required region, and tokens are converted to money the client sees from the first milestone.",
     proof: { tag: "Exyte", text: "LLM input cut ~8× (1M → ~115k rows) with deterministic filtering, caching and a glossary." }
   }
@@ -130,45 +131,43 @@ const jsonld = {
   imageWidth={1200}
   imageHeight={630}
   jsonld={jsonld}
+  bodyClass="page-wide"
 >
   <header class="hero">
-    <p class="eyebrow">// how i work</p>
     <h1 class="page-title">How I work</h1>
     <p class="hiw-sub">From business problem to production-ready AI</p>
-    <p class="hiw-claim">My own method, built on research and validated on real projects.</p>
     <p class="page-lead">
-      The research is public in my open-source tools: CPAR sets which model takes which role, and Agent Security
-      Skill runs the OWASP review inside the coding agents' own work. In practice, I use the method on every
-      project, from enterprise AI at Exyte to a client knowledge platform.
+      My own method for building AI systems with coding agents. The research behind it is public in two
+      open-source tools, and I use it on every project, from enterprise AI at Exyte to a client knowledge platform.
     </p>
     <div class="contact-row">
       <a href={PDF} target="_blank" rel="noopener" class="btn btn-primary">One-page overview (PDF) ↗</a>
       <a href="/services" class="btn">View services</a>
     </div>
-    <div class="metrics">
-      <div class="metric">
-        <div class="metric-num">15/15</div>
-        <div class="metric-label">Criteria won by two-provider<br>review in a blind A/B</div>
-      </div>
-      <div class="metric">
-        <div class="metric-num">+30 pp</div>
-        <div class="metric-label">Answer quality over a<br>hybrid-RAG baseline</div>
-      </div>
-      <div class="metric">
-        <div class="metric-num">33</div>
-        <div class="metric-label">OWASP-based security review<br>categories for AI code</div>
-      </div>
-    </div>
+    <ol class="hiw-map" aria-label="The four stages">
+      {stages.map((st) => (
+        <li>
+          <a href={`#stage-${st.num}`}>
+            <span class="hiw-map-num" aria-hidden="true">{st.num}</span>
+            <span class="hiw-map-title">{st.title}</span>
+            <span class="hiw-map-when">{st.when}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
   </header>
 
-  <section id="lifecycle">
-    <p class="section-label">// from problem to production</p>
+  <section id="lifecycle" aria-labelledby="lifecycle-title">
+    <div class="section-head">
+      <h2 class="section-title" id="lifecycle-title">From problem to production</h2>
+      <p class="section-note">Four stages in order. Discover and Build run as loops until the result holds.</p>
+    </div>
     <ol class="flow">
       {stages.map((st) => (
-        <li class={`flow-step${st.loop ? " has-loop" : ""}`}>
+        <li class={`flow-step${st.loop ? " has-loop" : ""}`} id={`stage-${st.num}`}>
           <span class="flow-num" aria-hidden="true">{st.num}</span>
           <div class="flow-main">
-            <h2 class="flow-title">{st.title} <span>{st.when}</span></h2>
+            <h3 class="flow-title">{st.title} <span>{st.when}</span></h3>
             <div class="flow-body">
               {st.loop && <Loop nodes={st.loop.nodes} note={st.loop.note} center={st.loop.center} />}
               <div class="flow-text">
@@ -186,33 +185,37 @@ const jsonld = {
     </ol>
   </section>
 
-  <section id="principles">
-    <p class="section-label">// principles</p>
+  <section id="principles" aria-labelledby="principles-title">
+    <div class="section-head">
+      <h2 class="section-title" id="principles-title">Principles</h2>
+      <p class="section-note">Six rules I keep on every project, each with the result that backs it.</p>
+    </div>
     <div class="pr-rows">
       {principles.map((p, i) => (
         <article class="pr-row" id={`p${i + 1}`}>
-          <h2 class="pr-title">
-            <svg class="pr-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icons[p.icon]} />
+          <h3 class="pr-title">
+            <span class="pr-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" set:html={icons[p.icon]} /></span>
             {p.title}
-          </h2>
-          <div class="pr-body">
-            <p class="pr-lead">{p.lead}</p>
-            <p class="pr-detail">{p.detail}</p>
-            {p.proof && <p class="pr-proof"><span>{p.proof.tag}</span>{p.proof.text}</p>}
-          </div>
+          </h3>
+          <p class="pr-lead">{p.lead}</p>
+          <p class="pr-detail">{p.detail}</p>
+          {p.proof && <p class="pr-proof"><span>{p.proof.tag}:</span> {p.proof.text}</p>}
         </article>
       ))}
     </div>
   </section>
 
-  <section id="open-source">
-    <p class="section-label">// open source behind the method</p>
-    <div class="research-grid">
+  <section id="open-source" aria-labelledby="open-source-title">
+    <div class="section-head">
+      <h2 class="section-title" id="open-source-title">Open source behind the method</h2>
+      <p class="section-note">The research the method is built on, free to use.</p>
+    </div>
+    <div class="grid-2">
       {tools.map((t) => (
-        <div class="r-card">
+        <div class="r-card hiw-tool">
           <div>
-            <div class="r-card-name">{t.name}</div>
-            <div class="r-card-desc">{t.desc}</div>
+            <h3 class="r-card-name">{t.name}</h3>
+            <p class="r-card-desc">{t.desc}</p>
           </div>
           <div class="r-links">
             {t.links.map((l) => <a href={l.href} target="_blank" rel="noopener" class="r-card-tag">{l.label}</a>)}
@@ -222,14 +225,37 @@ const jsonld = {
     </div>
   </section>
 
-  <section id="contact">
-    <div class="cta-box">
-      <h2>Apply this to your project</h2>
-      <p>Explore expert sessions, technical reviews and implementation if you want to work through a specific problem together.</p>
-      <div class="contact-row">
-        <a href="/services" class="btn btn-primary">View services</a>
-        <a href="mailto:olanokhin@gmail.com" class="btn">Email me</a>
-      </div>
+  <section id="contact" class="cta-box" aria-labelledby="contact-title">
+    <h2 id="contact-title">Want to see how this fits your project?</h2>
+    <p>Book a free 15-minute call. We look at your problem together and decide whether I can help and what to do first.</p>
+    <div class="contact-row">
+      <a href={freeCallHref} target="_blank" rel="noopener" class="btn btn-cta">Book a free 15-minute call</a>
+      <a href="/services" class="hero-services-link">or see services and prices</a>
     </div>
   </section>
 </Base>
+
+<style>
+  .hiw-map {
+    list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: var(--sp-7);
+    background: var(--line); border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden;
+  }
+  .hiw-map a {
+    display: grid; grid-template-columns: 26px 1fr; gap: 2px var(--sp-3); align-items: center; height: 100%;
+    padding: var(--sp-4) var(--sp-5); background: var(--surface); text-decoration: none; transition: background var(--t);
+  }
+  .hiw-map a:hover { background: var(--surface-tint); }
+  .hiw-map-num {
+    grid-row: span 2; display: flex; align-items: center; justify-content: center; width: 26px; height: 26px;
+    border-radius: 50%; background: var(--accent); color: var(--text-strong); font-size: var(--fs-sm); font-weight: 700;
+  }
+  .hiw-map-title { font-size: var(--fs-md); font-weight: 700; color: var(--text-strong); }
+  .hiw-map-when { font-size: var(--fs-sm); color: var(--text-muted); }
+  .flow-step { scroll-margin-top: calc(var(--nav-h) + var(--sp-5)); }
+  .hiw-tool { flex-direction: column; justify-content: space-between; }
+  .hiw-tool .r-links { margin-top: var(--sp-4); }
+  #contact { margin-bottom: 0; }
+  #contact p { max-width: 560px; }
+  @media (max-width: 900px) { .hiw-map { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 420px) { .hiw-map { grid-template-columns: 1fr; } }
+</style>

@@ -95,6 +95,18 @@ Weights: 400 text, 500 buttons and quiet emphasis, 600 strong emphasis, 700 titl
   The loop diagram's travelling dot is the only ambient motion. Everything stops under
   `prefers-reduced-motion`.
 
+## Favicon
+
+- The mark: two Syne ExtraBold "A"s for Alex Anokhin that share one leg, the first white
+  (`--text-strong`), the second blue (`--accent`), as in the nav logo. It sits on `--bg`.
+- Browser tab: a rounded tile (radius 7 of 32) with a hairline `#262b3b` edge, so it stays
+  visible on dark tab bars. Home-screen icons (iOS, Android) are a full square, because the
+  system rounds the corners itself.
+- No other letters, words or pictures: at 16px only the two letters stay readable.
+- All files in `public/favicon_io/` and `public/favicon.ico` come from `scripts/favicon.mjs`.
+  To change the mark, edit the script and run `node scripts/favicon.mjs`; don't edit the
+  PNGs by hand.
+
 ## Components
 
 | Component | Class | Variants and notes |

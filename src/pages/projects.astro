@@ -16,9 +16,16 @@ const projects = [
     name: "TensorLupa",
     repo: "https://github.com/olanokhin/tensorlupa",
     category: "Interpretability",
-    description: "I built a browser studio that runs micro-qwen3 locally and shows its token candidates and attention patterns at every layer. It runs in WebAssembly and is designed for teaching and debugging transformers.",
+    description: "I built and launched a browser studio that runs micro-qwen3 locally and shows its token candidates and attention patterns at every layer. It runs in WebAssembly and is designed for teaching and debugging transformers.",
     stack: "C · WebAssembly · JavaScript",
-    links: [{ label: "Live demo", href: "https://tensorlupa.com" }]
+    links: [{ label: "Live demo", href: "https://tensorlupa.com" }],
+    stats: [
+      { label: "Public launch", value: "18 Nov 2026" },
+      { label: "Browsers that ran the model", value: "143" },
+      { label: "Model generations", value: "272" },
+      { label: "Visitors on the peak day", value: "1,027" }
+    ],
+    statsNote: "As of 13 Dec 2026. Visitors are counted as unique IP addresses."
   },
   {
     name: "Agent Security Skill",
@@ -96,11 +103,22 @@ const projects = [
   </header>
 
   <div class="project-list">
-    {projects.map(({ name, repo, category, description, stack, links }) => (
+    {projects.map(({ name, repo, category, description, stack, links, stats, statsNote }) => (
       <article class="card project-card">
         <p class="project-category">{category}</p>
         <h2 class="h-block">{name}</h2>
         <p class="card-text">{description}</p>
+        {stats && (
+          <dl class="project-stats">
+            {stats.map(({ label, value }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        {statsNote && <p class="card-meta">{statsNote}</p>}
         <p class="card-meta">{stack}</p>
         <div class="project-links">
           <a class="btn btn-sm" href={repo} target="_blank" rel="noopener" aria-label={`GitHub: ${name}`}>GitHub</a>
@@ -122,5 +140,20 @@ const projects = [
     font-size: var(--fs-sm);
   }
   .project-card .card-text { max-width: var(--measure); }
+  .project-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: var(--sp-2) var(--sp-3);
+    margin-block: var(--sp-2) 0;
+  }
+  .project-stats div { display: flex; flex-direction: column; gap: var(--sp-1); }
+  .project-stats dd { order: -1; }
+  .project-stats dt { font-size: var(--fs-sm); color: var(--text-muted); }
+  .project-stats dd {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: var(--fs-lg);
+    color: var(--text-strong);
+  }
   .project-links { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-2); }
 </style>

@@ -10,7 +10,17 @@ const projects = [
     category: "Small models",
     description: "I designed and trained a 15M-parameter hybrid mixture-of-experts (MoE) language model from scratch, with about 3M parameters active per token. It combines Gated DeltaNet and attention layers, 24 experts with 2 active per token, and U-shaped loops adapted from the Mixture-of-Loops Transformer paper. It writes short stories to order. On an ESP32-S3 it takes 8 MB in 4-bit weights and works fully offline: the board starts its own Wi-Fi network and serves a web page, so a phone can join and generate stories at about 38 tokens per second. Every design decision is recorded with its runs and numbers.",
     stack: "MLX · Metal · C · ESP32-S3 N16R8",
-    links: [{ label: "Model weights", href: "https://huggingface.co/olanokhin/micro-qwen4-umolt" }]
+    schema: {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://tensorlupa.com/models/micro-qwen4-umolt#model",
+      url: "https://tensorlupa.com/models/micro-qwen4-umolt",
+      sameAs: "https://huggingface.co/olanokhin/micro-qwen4-umolt"
+    },
+    links: [
+      { label: "About the model", href: "https://tensorlupa.com/models/micro-qwen4-umolt" },
+      { label: "How it was made", href: "https://tensorlupa.com/docs/model/how-micro-qwen4-was-made/" },
+      { label: "Model weights", href: "https://huggingface.co/olanokhin/micro-qwen4-umolt" }
+    ]
   },
   {
     name: "micro-qwen3",
@@ -18,7 +28,15 @@ const projects = [
     category: "Small models",
     description: "I trained a 1.06M-parameter dense model from scratch using the Qwen3 architecture. On an ESP32-S3 it works fully offline: the board starts its own Wi-Fi network and serves a web page, so a phone can join and generate stories at about 72 tokens per second. A board can be flashed straight from the browser. The repository includes the training code, tokenizer, firmware and experiment logs.",
     stack: "C · Python · MLX · ESP32-S3 N16R8",
+    schema: {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://tensorlupa.com/models/micro-qwen3#model",
+      url: "https://tensorlupa.com/models/micro-qwen3",
+      sameAs: "https://huggingface.co/olanokhin/micro-qwen3"
+    },
     links: [
+      { label: "About the model", href: "https://tensorlupa.com/models/micro-qwen3" },
+      { label: "How it was made", href: "https://tensorlupa.com/docs/model/how-it-was-made/" },
       { label: "Model weights", href: "https://huggingface.co/olanokhin/micro-qwen3" },
       { label: "Flash a board", href: "https://tensorlupa.com/flash" }
     ]
@@ -29,6 +47,13 @@ const projects = [
     category: "Interpretability",
     description: "I built and launched a browser studio that runs micro-qwen3 and micro-qwen4-UMoLT locally and shows their token candidates and attention patterns at every layer. It runs in WebAssembly and is designed for teaching and debugging transformers.",
     stack: "C · WebAssembly · JavaScript",
+    schema: {
+      "@type": "WebApplication",
+      "@id": "https://tensorlupa.com/#app",
+      url: "https://tensorlupa.com/",
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Web browser"
+    },
     links: [{ label: "Live demo", href: "https://tensorlupa.com" }],
     stats: [
       { label: "Public launch", value: "18 Nov 2026" },
@@ -101,12 +126,41 @@ const projects = [
     links: [{ label: "Colab notebook", href: "https://colab.research.google.com/drive/1hKGM_matDR-JZb-qk20x2gQ3aYiovhqx?usp=sharing" }]
   }
 ];
+
+const person = { "@id": "https://olanokhin.com/#person" };
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://olanokhin.com/projects#page",
+  name: "Projects",
+  url: "https://olanokhin.com/projects",
+  description,
+  author: person,
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: projects.length,
+    itemListElement: projects.map(({ name, repo, description, schema }, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "SoftwareSourceCode",
+        url: repo,
+        ...schema,
+        name,
+        description,
+        ...(schema?.["@type"] === "WebApplication" ? {} : { codeRepository: repo }),
+        author: person
+      }
+    }))
+  }
+};
 ---
 <Base
   title="Projects | Alex Anokhin"
   description={description}
   path="/projects"
   active="projects"
+  jsonld={jsonld}
 >
   <header class="hero">
     <h1 class="page-title">Projects</h1>

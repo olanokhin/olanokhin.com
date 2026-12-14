@@ -18,6 +18,14 @@ const cases = [
   }
 ];
 
+const openSource = [
+  { name: "TensorLupa", href: "https://tensorlupa.com/", text: "a studio that runs my two small models in the browser and shows what happens inside them at every layer." },
+  { name: "micro-qwen3", href: "https://tensorlupa.com/models/micro-qwen3", text: "a 1M-parameter dense model I trained from scratch. It writes short stories offline on an ESP32-S3 microcontroller." },
+  { name: "micro-qwen4-UMoLT", href: "https://tensorlupa.com/models/micro-qwen4-umolt", text: "a 15M-parameter mixture-of-experts model with U-shaped loops, also running offline on an ESP32-S3 microcontroller." },
+  { name: "Agent Security Skill", href: "https://github.com/olanokhin/agent-security-skill", text: "a skill that lets coding agents review their own changes against 33 AI security categories." },
+  { name: "OpenResearch MCP", href: "https://github.com/olanokhin/openresearch-mcp", text: "an MCP server with 22 read-only research tools that needs no API keys." }
+];
+
 const jsonld = [
   {
     "@context": "https://schema.org",
@@ -37,13 +45,41 @@ const jsonld = [
       "Model Context Protocol (MCP)",
       "LLM evaluation",
       "AI security (OWASP)",
-      "Azure AI"
+      "Azure AI",
+      "Training small language models from scratch",
+      "LLM inference on microcontrollers (ESP32-S3)",
+      "Transformer interpretability and visualization",
+      "WebAssembly"
     ],
     sameAs: [
       "https://www.linkedin.com/in/olanokhin",
       "https://github.com/olanokhin",
       "https://huggingface.co/olanokhin"
     ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://tensorlupa.com/#app",
+    name: "TensorLupa",
+    url: "https://tensorlupa.com/",
+    author: { "@id": "https://olanokhin.com/#person" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "@id": "https://tensorlupa.com/models/micro-qwen3#model",
+    name: "micro-qwen3",
+    url: "https://tensorlupa.com/models/micro-qwen3",
+    author: { "@id": "https://olanokhin.com/#person" }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    "@id": "https://tensorlupa.com/models/micro-qwen4-umolt#model",
+    name: "micro-qwen4-UMoLT",
+    url: "https://tensorlupa.com/models/micro-qwen4-umolt",
+    author: { "@id": "https://olanokhin.com/#person" }
   }
 ];
 ---
@@ -136,4 +172,21 @@ const jsonld = [
     </div>
   </section>
 
+  <section id="open-source" aria-labelledby="open-source-title">
+    <h2 class="h-block home-section-title" id="open-source-title">Open-source work</h2>
+    <ul class="oss-list">
+      {openSource.map((p) => (
+        <li><a href={p.href}>{p.name}</a>: {p.text}</li>
+      ))}
+    </ul>
+    <p class="oss-more"><a href="/projects">All projects</a></p>
+  </section>
+
 </Base>
+
+<style>
+  .oss-list { list-style: none; padding: 0; display: grid; gap: var(--sp-2); max-width: var(--measure); color: var(--text-body); }
+  .oss-list a, .oss-more a { color: var(--text-strong); }
+  .oss-list a:hover, .oss-more a:hover { color: var(--accent); }
+  .oss-more { margin-top: var(--sp-4); font-size: var(--fs-sm); }
+</style>

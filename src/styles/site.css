@@ -69,6 +69,7 @@ footer {
 }
 .footer-links a { color: var(--text-muted); text-decoration: none; }
 .footer-links a:hover { color: var(--accent); }
+.footer-projects { flex-basis: 100%; }
 
 /* ───────────── Type roles ───────────── */
 

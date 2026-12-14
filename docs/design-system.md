@@ -44,8 +44,8 @@ pixel font sizes, inline styles or one-off spacing.
 **Blue and amber are complementary** (hues about 219° and 36°, roughly 180° apart), so
 amber stands out on a blue page. Keep it that way:
 
-- amber appears at most **once per screen** as a filled element (the main booking button,
-  on `/services` the Expert Session);
+- amber appears at most **once per screen** as a filled element (the main booking button:
+  "Book a free 15-minute call" on `/` and `/services`);
 - amber as a thin mark (`.pr-proof` border, `.is-key` check, `.chip-cta`) is for evidence
   and key deliverables only;
 - everything else that needs colour is blue.

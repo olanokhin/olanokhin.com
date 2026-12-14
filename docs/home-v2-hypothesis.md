@@ -19,10 +19,10 @@ A visitor who sees in the first screen who Alex is, what he proves, and one free
 
 - Main entry: **free 15-minute call**. On the call we look at the problem and decide whether Alex can help
   and what to do first. Paid packages (/services) come after that call.
-- The paid €95 Expert Session stays a package on /services, but is no longer the first step on the home page.
+- The paid €95 Expert Session stays a package on /services, but is no longer the first step on any page.
 - The call is booked through the Google Calendar appointment schedule "Intro call with Alex Anokhin",
   switched from 30 to 15 minutes. /career no longer links to it.
-- Still open: /services and `36-plan/SERVICES_AND_FUNNEL.md` still name the €95 session as the main entry.
+- /services and `36-plan/SERVICES_AND_FUNNEL.md` now start with the same free call.
 
 ## Layout (option C)
 

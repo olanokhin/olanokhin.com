@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import { freeCallHref } from "../data/links";
 
 const services = [
   {
@@ -44,8 +45,6 @@ const services = [
   }
 ];
 
-const [consultation] = services;
-
 // Proof for the buyer's questions: can he check demand, sell, ship and measure?
 // Facts and limits: 36-plan/extended-profile-consolidated-2026-12-09.md, sections 6, 8–10.
 const proof = [
@@ -80,10 +79,9 @@ const serviceInquiry = (title: string) => {
   const body = encodeURIComponent("Hi Alex,\r\n\r\nHere’s what I’d like help with:\r\n");
   return `mailto:${contactEmail}?subject=${subject}&body=${body}`;
 };
-const consultationHref = serviceInquiry(consultation.title);
 
 const terms = [
-  ["Engagement", "Sessions and reviews at the listed prices. For implementation, we agree the scope and deliverables before work starts."],
+  ["Engagement", "We start with a free 15-minute call. Sessions and reviews are at the listed prices. For implementation, we agree the scope and deliverables before work starts."],
   ["Location", "Remote from Germany. Clients in the EU, UK and worldwide; on-site in Germany by arrangement"],
   ["Language", "Calls in English; written communication in English or German"],
   ["Contract", "B2B contract and invoice from Germany; code and IP transfer to you on payment"],
@@ -106,7 +104,7 @@ const jsonld = {
 ---
 <Base
   title="Services & Prices | Alex Anokhin"
-  description="Book a €95 Expert Session with Alex Anokhin, get your AI tools set up, or get help reviewing and implementing your project. See all five packages and prices."
+  description="Start with a free 15-minute call with Alex Anokhin, then pick what fits: an expert session, AI setup, a technical review or implementation. See all five packages and prices."
   path="/services"
   active="services"
   jsonld={jsonld}
@@ -116,11 +114,11 @@ const jsonld = {
     <h1 class="page-title">Know what to do next with your product.</h1>
     <p class="page-lead">
       Bring a question about what to sell, what to build or how to make it work.
-      In one hour, we’ll figure out what’s holding you up and pick a next step.
+      Start with a free 15-minute call: we look at what’s holding you up and decide whether I can help and which package fits.
     </p>
     <div class="contact-row">
-      <a href={consultationHref} class="btn btn-cta" title="Book by email">{consultation.action}</a>
-      <span class="booking-meta">{consultation.price} · 60 min</span>
+      <a href={freeCallHref} target="_blank" rel="noopener" class="btn btn-cta">Book a free 15-minute call</a>
+      <span class="booking-meta">Free · 15 min</span>
       <a href="#packages" class="hero-services-link">See all packages <span aria-hidden="true">↓</span></a>
     </div>
   </header>
@@ -128,6 +126,7 @@ const jsonld = {
   <!-- SERVICES -->
   <section id="packages" aria-labelledby="services-title">
     <h2 class="h-block home-section-title" id="services-title">Services and prices</h2>
+    <p class="prose packages-note">Not sure which one fits? We pick it together on the free call. If you already know, email me about the package.</p>
     <div class="service-columns" aria-hidden="true">
       <span>Service</span>
       <span>What you get</span>
@@ -146,7 +145,7 @@ const jsonld = {
           </div>
           <div class="service-price">
             <p>{service.price}</p>
-            <a href={serviceInquiry(service.title)} class:list={["btn btn-sm", { "btn-primary": service === consultation }]}>
+            <a href={serviceInquiry(service.title)} class="btn btn-sm">
               {service.action}
             </a>
           </div>
@@ -190,11 +189,15 @@ const jsonld = {
 
   <!-- CTA -->
   <section id="contact" class="booking-close">
-    <h2 class="h-block">Start with a conversation</h2>
-    <p>Email me a short note about your question. I’ll reply to arrange a time and payment.</p>
+    <h2 class="h-block">Start with a free 15-minute call</h2>
+    <p>We look at your problem together. If I can help, I suggest what to do first and which package fits. If I can’t, I say so.</p>
     <div class="contact-row">
-      <a href={consultationHref} class="btn btn-cta" title="Book by email">{consultation.action}</a>
-      <span class="booking-meta">{consultation.price} · 60 min</span>
+      <a href={freeCallHref} target="_blank" rel="noopener" class="btn btn-cta">Book a free 15-minute call</a>
+      <a href={`mailto:${contactEmail}`} class="hero-services-link">or email me</a>
     </div>
   </section>
 </Base>
+
+<style>
+  .packages-note { margin-bottom: var(--sp-5); }
+</style>

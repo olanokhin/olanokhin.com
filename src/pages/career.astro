@@ -5,7 +5,7 @@ const jsonld = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   url: "https://olanokhin.com/career",
-  mainEntity: {"@type": "Person", "@id": "https://olanokhin.com/#person", "name": "Alex Anokhin", "alternateName": "Oleksandr Anokhin", "url": "https://olanokhin.com/", "image": "https://olanokhin.com/img/social-media-card.jpg", "jobTitle": "Applied AI Engineer", "email": "mailto:olanokhin@gmail.com", "address": {"@type": "PostalAddress", "addressCountry": "DE"}, "knowsAbout": ["Retrieval-augmented generation (RAG)", "Document AI and OCR", "AI agents", "Model Context Protocol (MCP)", "LLM evaluation", "AI security (OWASP)", "Azure AI", "Training small language models from scratch", "LLM inference on microcontrollers (ESP32-S3)", "Transformer interpretability and visualization", "WebAssembly"], "sameAs": ["https://www.linkedin.com/in/olanokhin", "https://github.com/olanokhin", "https://huggingface.co/olanokhin"]}
+  mainEntity: {"@type": "Person", "@id": "https://olanokhin.com/#person", "name": "Alex Anokhin", "alternateName": "Oleksandr Anokhin", "url": "https://olanokhin.com/", "image": "https://olanokhin.com/img/social-media-card.jpg", "jobTitle": ["Applied AI Engineer", "Forward-Deployed AI Engineer"], "email": "mailto:olanokhin@gmail.com", "address": {"@type": "PostalAddress", "addressCountry": "DE"}, "knowsAbout": ["Retrieval-augmented generation (RAG)", "Document AI and OCR", "AI agents", "Model Context Protocol (MCP)", "LLM evaluation", "AI security (OWASP)", "Azure AI", "Training small language models from scratch", "LLM inference on microcontrollers (ESP32-S3)", "Transformer interpretability and visualization", "WebAssembly"], "sameAs": ["https://www.linkedin.com/in/olanokhin", "https://github.com/olanokhin", "https://huggingface.co/olanokhin"]}
 };
 
 const experience = [
@@ -77,15 +77,15 @@ const experience = [
 ];
 ---
 <Base
-  title="Career & CV | Alex Anokhin, Applied AI Engineer"
-  description="Alex Anokhin’s applied AI engineering CV, with enterprise AI agents, document intelligence, TensorLupa, engineering experience at Exyte and Wire, and a background in technical production and entrepreneurship."
+  title="Career & CV | Alex Anokhin, Applied AI Engineer · Forward-Deployed AI Engineer"
+  description="Alex Anokhin’s Applied AI and Forward-Deployed AI Engineer CVs, with enterprise AI agents, document intelligence, TensorLupa, and engineering experience at Exyte and Wire."
   path="/career"
   active="career"
   jsonld={jsonld}
 >
   <header class="hero">
     <p class="career-name">Alex Anokhin</p>
-    <h1 class="page-title">Applied AI Engineer</h1>
+    <h1 class="page-title">Applied AI Engineer · Forward-Deployed AI Engineer</h1>
     <p class="page-lead">I build AI agents and document systems with the teams that use them. I take projects from discovery and evaluation to deployment. Open to full-time roles and long-term contracts.</p>
     <div class="contact-row">
       <a href="/cv/alex-anokhin-applied-ai.pdf" download="Alex-Anokhin-Applied-AI-CV.pdf" class="btn btn-primary">Download CV — Applied AI Engineer</a>
